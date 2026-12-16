@@ -71,9 +71,9 @@ p{max-width:64ch}
 @media(max-width:520px){.hdr .btn span{display:none}.hdr .btn{padding:0 14px}}
 
 /* hero */
-.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:120px 0 72px;overflow:hidden;
+.hero{position:relative;min-height:min(100svh,860px);display:grid;align-items:center;padding:112px 0 96px;overflow:hidden;
   background:radial-gradient(55% 60% at 72% 46%,rgba(30,91,214,.42) 0%,rgba(10,45,91,.55) 45%,transparent 75%),radial-gradient(120% 90% at 50% 0%,#0B2650 0%,#061A36 55%,#040F22 100%)}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(transparent,var(--deep))}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(transparent,var(--deep))}
 .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
 .hero h1{font-size:clamp(36px,5.4vw,68px);line-height:1.06;letter-spacing:.005em;margin:22px 0 24px}
 .hero .lead{margin-bottom:36px}
@@ -99,14 +99,13 @@ p{max-width:64ch}
 }
 
 /* photo ribbon */
-.ribbon{display:grid;grid-template-columns:1.1fr .9fr 1fr;gap:16px;margin-top:-40px;position:relative;z-index:3}
-.ribbon figure{position:relative;overflow:hidden;border-radius:var(--r);aspect-ratio:4/5;background:var(--navy)}
-.ribbon figure:nth-child(2){aspect-ratio:auto;margin-top:64px}
+.ribbon{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-56px;position:relative;z-index:3}
+.ribbon figure{position:relative;overflow:hidden;border-radius:var(--r);aspect-ratio:4/5;background:var(--navy);border:1px solid var(--line)}
 .ph{position:relative;overflow:hidden}
-.ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.82) contrast(1.04)}
-.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,26,54,0) 40%,rgba(6,26,54,.65)),linear-gradient(0deg,rgba(30,91,214,.14),rgba(30,91,214,.14));mix-blend-mode:normal;pointer-events:none}
+.ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.95) contrast(1.06)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,15,34,0) 55%,rgba(4,15,34,.7));pointer-events:none}
 .ph figcaption{position:absolute;left:20px;bottom:18px;z-index:2;font:600 11px/1.3 var(--f-head);letter-spacing:.2em;text-transform:uppercase;color:var(--ice)}
-@media(max-width:760px){.ribbon{grid-template-columns:1fr 1fr;margin-top:0}.ribbon figure:nth-child(2){margin-top:0;aspect-ratio:4/5}.ribbon figure:nth-child(3){display:none}}
+@media(max-width:760px){.ribbon{grid-template-columns:1fr 1fr;margin-top:0}.ribbon figure:nth-child(3){display:none}}
 
 /* values */
 .values{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
@@ -142,6 +141,7 @@ p{max-width:64ch}
 .portrait{position:relative}
 .portrait .ph{border-radius:50% 50% var(--r) var(--r);aspect-ratio:720/760;border:1px solid var(--line-2);box-shadow:0 0 0 10px rgba(10,45,91,.4),0 0 60px rgba(30,91,214,.35)}
 .portrait .ph img{object-position:50% 20%}
+.portrait .ph::after{background:linear-gradient(180deg,rgba(4,15,34,0) 70%,rgba(4,15,34,.45))}
 .portrait .ring{position:absolute;inset:-22px -22px auto;aspect-ratio:1;border-radius:50%;border:1px solid rgba(110,193,255,.35);box-shadow:0 0 24px rgba(110,193,255,.25) inset,0 0 24px rgba(110,193,255,.2);pointer-events:none}
 .master .sig{font:600 28px/1 var(--f-mark);letter-spacing:.1em;margin-top:8px}
 .checks{list-style:none;display:grid;gap:14px;margin:28px 0 36px}
@@ -255,7 +255,7 @@ footer.ft{padding:72px 0 calc(48px + env(safe-area-inset-bottom));text-align:cen
 <div class="wrap">
   <div class="ribbon">
     <figure class="ph rv"><img src="img/back-work.jpg" alt="Евгений делает массаж спины" loading="lazy" width="540" height="840"><figcaption>Массаж спины</figcaption></figure>
-    <figure class="ph rv"><img src="img/hands.jpg" alt="Руки массажиста крупным планом" loading="lazy" width="540" height="690"><figcaption>Ручная работа</figcaption></figure>
+    <figure class="ph rv"><img src="img/hands.jpg" alt="Руки массажиста крупным планом" loading="lazy" width="540" height="690" style="object-position:50% 70%"><figcaption>Ручная работа</figcaption></figure>
     <figure class="ph rv"><img src="img/neck.jpg" alt="Массаж шеи и головы" loading="lazy" width="640" height="940"><figcaption>Шея и голова</figcaption></figure>
   </div>
 </div>
