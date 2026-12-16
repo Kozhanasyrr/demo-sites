@@ -174,7 +174,7 @@ p{max-width:64ch}
 .panel{padding:32px}
 .field{display:grid;gap:10px;margin-bottom:24px}
 .field>label,.field>.lbl{font:600 11px/1 var(--f-head);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-select,input[type=text]{width:100%;min-height:50px;padding:0 16px;border-radius:8px;border:1px solid var(--line-2);background:rgba(4,15,34,.6);font-size:16px;appearance:none;-webkit-appearance:none}
+select,input[type=text],input[type=tel]{width:100%;min-height:50px;padding:0 16px;border-radius:8px;border:1px solid var(--line-2);background:rgba(4,15,34,.6);font-size:16px;appearance:none;-webkit-appearance:none}
 select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%236EC1FF' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
 select option{background:#061A36}
 select:focus,input:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(110,193,255,.18)}
@@ -190,6 +190,9 @@ select:focus,input:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3
 .sum b{font:500 22px/1 var(--f-head)}
 .panel .btn{width:100%}
 @media(max-width:900px){.book{grid-template-columns:1fr;gap:40px}.book-ph{display:none}.panel{padding:24px 20px}}
+.err{color:#FFB4B4;font-size:14px;margin:-8px 0 16px}
+.ok-msg{margin-top:14px;padding:14px 16px;border-radius:8px;border:1px solid var(--line-2);background:rgba(30,91,214,.18);font-size:14px;text-align:center}
+.chip:disabled{opacity:.28;cursor:not-allowed;text-decoration:line-through}
 .hint{font-size:13px;color:var(--dim);margin-top:14px;text-align:center}
 
 /* contacts */
@@ -405,9 +408,15 @@ footer.ft{padding:72px 0 calc(48px + env(safe-area-inset-bottom));text-align:cen
         <label for="nm">Ваше имя</label>
         <input type="text" id="nm" autocomplete="given-name" placeholder="Например, Алия">
       </div>
+      <div class="field">
+        <label for="ph">Телефон</label>
+        <input type="tel" id="ph" autocomplete="tel" inputmode="tel" placeholder="+7 7__ ___ __ __">
+      </div>
+      <p class="err" id="err" role="alert" hidden></p>
       <div class="sum"><span id="sumTxt">Сеанс</span><b class="num" id="sumPr">—</b></div>
       <button class="btn btn-glow" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Записаться в WhatsApp</button>
-      <p class="hint">В воскресенье по предварительной записи</p>
+      <p class="hint">В воскресенье по предварительной записи. Зачёркнутое время уже занято.</p>
+      <p class="ok-msg" id="okMsg" hidden></p>
     </form>
   </div>
 </section>
@@ -436,23 +445,25 @@ footer.ft{padding:72px 0 calc(48px + env(safe-area-inset-bottom));text-align:cen
 
 <script>
 const WA='77776406315';
+/* Google Таблица: ссылка веб-приложения Apps Script (…/exec). Пусто — записи уходят только в WhatsApp. */
+const SHEET_URL='';
 const PRICES={
   w:[
-    ['Общий классический массаж','Профилактический, расслабляющий, оздоровительный','1,5 часа',20000],
-    ['Моделирующий массаж','Коррекция фигуры, тонус, лимфо- и кровообращение','1,5 часа',20000],
-    ['Лимфодренажный массаж','Снятие отёков, лёгкость в теле','1,5 часа',20000],
-    ['Спина и шейно-воротниковая зона','Снятие напряжения в спине и шее','40 минут',10000],
-    ['Массаж ног','Лёгкость и комфорт','40 минут',10000],
-    ['Массаж лица','Лифтинг, тонус, свежесть','40–60 минут',15000],
-    ['Комплекс: спина и лицо','Гармония тела и лица','1,5 часа',22000],
-    ['Спортивный массаж','Восстановление после нагрузок, выносливость, тонус','1 час',25000],
-    ['Oil relax массаж','Глубокое расслабление, питание кожи','2 часа',30000]
+    ['Общий классический массаж','Профилактический, расслабляющий, оздоровительный','1,5 часа',20000,90],
+    ['Моделирующий массаж','Коррекция фигуры, тонус, лимфо- и кровообращение','1,5 часа',20000,90],
+    ['Лимфодренажный массаж','Снятие отёков, лёгкость в теле','1,5 часа',20000,90],
+    ['Спина и шейно-воротниковая зона','Снятие напряжения в спине и шее','40 минут',10000,40],
+    ['Массаж ног','Лёгкость и комфорт','40 минут',10000,40],
+    ['Массаж лица','Лифтинг, тонус, свежесть','40–60 минут',15000,60],
+    ['Комплекс: спина и лицо','Гармония тела и лица','1,5 часа',22000,90],
+    ['Спортивный массаж','Восстановление после нагрузок, выносливость, тонус','1 час',25000,60],
+    ['Oil relax массаж','Глубокое расслабление, питание кожи','2 часа',30000,120]
   ],
   m:[
-    ['Общий профилактический массаж','Снятие напряжения, восстановление ресурса','1,5 часа',25000],
-    ['Спина и шейно-воротниковая зона','Снятие зажимов, улучшение подвижности','40 минут',12000],
-    ['Массаж ног','Лёгкость и комфорт','40 минут',12000],
-    ['Спортивный массаж','Восстановление после нагрузок','1 час',30000]
+    ['Общий профилактический массаж','Снятие напряжения, восстановление ресурса','1,5 часа',25000,90],
+    ['Спина и шейно-воротниковая зона','Снятие зажимов, улучшение подвижности','40 минут',12000,40],
+    ['Массаж ног','Лёгкость и комфорт','40 минут',12000,40],
+    ['Спортивный массаж','Восстановление после нагрузок','1 час',30000,60]
   ]
 };
 const fmt=n=>n.toLocaleString('ru-RU').replace(/ |,/g,' ');
@@ -464,49 +475,71 @@ function render(){
   sum();
 }
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
-  g=b.dataset.g;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));render();
+  g=b.dataset.g;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));render();buildTimes();sum();
 }));
 
 /* dates & times */
 const days=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
 const dEl=document.getElementById('dates'),tEl=document.getElementById('times');
-let selD=null,selT=null;
+let selD=null,selT=null,busy=[];
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const today=new Date();
 for(let i=0;i<10;i++){
   const d=new Date(today);d.setDate(today.getDate()+i);
   const b=document.createElement('button');b.type='button';b.className='chip num';
   b.innerHTML=`<span><small>${i===0?'Сегодня':i===1?'Завтра':days[d.getDay()]}</small>${d.getDate()}</span>`;
   b.setAttribute('aria-pressed','false');b.dataset.label=d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});b.dataset.sun=d.getDay()===0?'1':'';
-  b.dataset.idx=i;
+  b.dataset.idx=i;b.dataset.iso=iso(d);
   b.onclick=()=>{selD=b;dEl.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));buildTimes();sum()};
   dEl.appendChild(b);
 }
+const cur=()=>PRICES[g][svc.value||0];
+function isBusy(date,start,min){
+  return busy.some(x=>{if(x.date!==date)return false;const [h,m]=x.time.split(':').map(Number),s=h*60+(m||0);return start<s+x.min&&s<start+min});
+}
 function buildTimes(){
-  tEl.innerHTML='';selT=null;
-  const now=new Date();
+  const keep=selT&&selT.textContent;tEl.innerHTML='';selT=null;
+  const now=new Date(),min=cur()[4];
   for(let h=8;h<=20;h++){
     if(selD&&selD.dataset.idx==='0'&&h<=now.getHours())continue;
-    const b=document.createElement('button');b.type='button';b.className='chip num';b.textContent=String(h).padStart(2,'0')+':00';b.setAttribute('aria-pressed','false');
+    if(h*60+min>21*60)continue;
+    const b=document.createElement('button');b.type='button';b.className='chip num';b.textContent=pad(h)+':00';b.setAttribute('aria-pressed','false');
+    if(selD&&isBusy(selD.dataset.iso,h*60,min)){b.disabled=true;b.title='Время занято'}
     b.onclick=()=>{selT=b;tEl.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));sum()};
     tEl.appendChild(b);
+    if(keep===b.textContent&&!b.disabled)b.click();
   }
-  if(!tEl.children.length)tEl.innerHTML='<span class="muted" style="font-size:14px">На сегодня время закончилось, выберите другой день</span>';
+  if(!tEl.children.length)tEl.innerHTML='<span class="muted" style="font-size:14px">На этот день свободного времени нет, выберите другой день</span>';
 }
 buildTimes();
 function sum(){
-  const p=PRICES[g][svc.value||0];
+  const p=cur();
   document.getElementById('sumTxt').textContent=p[0]+(selD?', '+selD.dataset.label:'')+(selT?', '+selT.textContent:'');
   document.getElementById('sumPr').textContent=fmt(p[3])+' ₸';
 }
-svc.addEventListener('change',sum);
+svc.addEventListener('change',()=>{buildTimes();sum()});
 render();
+if(SHEET_URL){fetch(SHEET_URL+'?action=busy').then(r=>r.json()).then(j=>{busy=j.busy||[];buildTimes();sum()}).catch(()=>{})}
+const errEl=document.getElementById('err'),okEl=document.getElementById('okMsg');
 document.getElementById('bookForm').addEventListener('submit',e=>{
   e.preventDefault();
-  const p=PRICES[g][svc.value],nm=document.getElementById('nm').value.trim();
+  const p=cur(),nm=document.getElementById('nm').value.trim(),ph=document.getElementById('ph').value.trim();
+  const miss=[];
+  if(SHEET_URL){if(!selD)miss.push('день');if(!selT)miss.push('время');if(!nm)miss.push('имя');if(ph.replace(/\D/g,'').length<10)miss.push('телефон')}
+  if(miss.length){errEl.textContent='Укажите, пожалуйста: '+miss.join(', ')+'.';errEl.hidden=false;return}
+  errEl.hidden=true;
   let t=`Здравствуйте, Евгений.${nm?' Меня зовут '+nm+'.':''} Хочу записаться на сеанс: ${p[0]} (${p[2]}, ${fmt(p[3])} ₸).`;
   if(selD)t+=` День: ${selD.dataset.label}${selD.dataset.sun?' (воскресенье)':''}.`;
   if(selT)t+=` Время: ${selT.textContent}.`;
+  if(ph)t+=` Телефон: ${ph}.`;
   if(!selD&&!selT)t+=' Подскажите, пожалуйста, свободное время.';
+  if(SHEET_URL){
+    const data={date:selD.dataset.iso,time:selT.textContent,service:p[0],min:p[4],price:p[3],who:g,name:nm,phone:ph};
+    fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).catch(()=>{});
+    busy.push({date:data.date,time:data.time,min:data.min});buildTimes();
+    okEl.textContent=`Запись принята: ${selD.dataset.label}, ${data.time}. Евгений подтвердит её в WhatsApp.`;okEl.hidden=false;
+  }
   window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank','noopener');
 });
 
