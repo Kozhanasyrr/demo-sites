@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frank Valdes Dance Academy — кубинская сальса в Алматы</title>
+<meta name="description" content="Танцевальная академия Frank Valdes в Алматы: кубинская сальса (касино), Rueda de Casino, детские танцы с 4 лет, индивидуальные занятия и вечеринки с живой музыкой. Пробное занятие 4 000 ₸.">
+<link rel="icon" href="img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Jost:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --olive:#636b44; --olive-d:#4d5434; --moss:#2c3121; --ink:#1d2116;
+  --cream:#e9e1cb; --sand:#d6cbad; --paper:#f4efe2; --line:rgba(29,33,22,.14);
+  --accent:#b6482f; /* кубинский терракот — для акцентов */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{overflow-x:clip;font-family:Jost,system-ui,sans-serif;font-weight:400;color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,92vw);margin:0 auto}
+.disp{font-family:Forum,serif;font-weight:400;letter-spacing:.08em;text-transform:uppercase;line-height:1.08}
+.it{font-family:"Cormorant Garamond",serif;font-style:italic;text-transform:none;letter-spacing:0}
+.eyebrow{display:inline-block;font-size:.75rem;letter-spacing:.32em;text-transform:uppercase;font-weight:500;color:var(--olive)}
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:1em 1.8em;border-radius:999px;background:var(--olive);color:var(--cream);font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;transition:.25s;border:1px solid var(--olive);cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--moss);border-color:var(--moss)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.ghost:hover{background:var(--cream);color:var(--moss);border-color:var(--cream)}
+.btn.light{background:var(--cream);color:var(--moss);border-color:var(--cream)}
+.btn.light:hover{background:#fff}
+section{padding:110px 0}
+.mark{width:42px;height:42px;background:url(img/mark.png) center/contain no-repeat;flex:none}
+.grain{position:relative}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+nav.solid{background:rgba(44,49,33,.94);backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--cream)}
+.brand b{font-family:Forum,serif;font-weight:400;letter-spacing:.3em;font-size:.95rem;line-height:1.1}
+.brand small{display:block;font-size:.62rem;letter-spacing:.32em;opacity:.75;font-weight:400}
+.links{display:flex;gap:30px;align-items:center;color:var(--cream);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+.links a:not(.btn){opacity:.85}.links a:not(.btn):hover{opacity:1}
+.links .btn{padding:.75em 1.3em;font-size:.72rem}
+.burger{display:none;background:none;border:0;color:var(--cream);font-size:1.6rem;cursor:pointer}
+
+/* HERO */
+.hero{background:var(--olive);color:var(--cream);min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-10%;background:
+  radial-gradient(ellipse 40% 30% at 12% 20%,rgba(29,33,22,.35),transparent 70%),
+  radial-gradient(ellipse 30% 45% at 88% 85%,rgba(29,33,22,.4),transparent 70%),
+  radial-gradient(ellipse 25% 20% at 70% 10%,rgba(29,33,22,.25),transparent 70%);filter:blur(20px)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,5.6vw,5rem);margin:22px 0 26px}
+.hero h1 .it{display:block;font-size:.78em;color:var(--sand);margin-top:.15em}
+.hero p.lead{font-size:1.12rem;font-weight:300;max-width:31em;opacity:.92}
+.hero .eyebrow{color:var(--sand)}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin:36px 0 46px}
+.stats{display:flex;gap:44px;flex-wrap:wrap;border-top:1px solid rgba(233,225,203,.25);padding-top:26px}
+.stats b{font-family:Forum,serif;font-weight:400;font-size:2.1rem;display:block;line-height:1}
+.stats span{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.collage{position:relative;height:600px}
+.collage .moon{position:absolute;width:430px;height:430px;border-radius:50%;background:var(--sand);right:0;top:20px;opacity:.95}
+.collage figure{position:absolute;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.collage figure img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.collage .a{width:62%;height:62%;left:0;top:0;border-radius:220px 220px 6px 6px}
+.collage .b{width:54%;height:46%;right:2%;bottom:0;border-radius:6px}
+.collage .tag{position:absolute;left:4%;bottom:6%;background:var(--paper);color:var(--ink);padding:14px 18px;border-radius:10px;font-size:.86rem;max-width:230px;line-height:1.35;box-shadow:0 20px 40px -18px rgba(0,0,0,.5)}
+.collage .tag b{display:block;font-family:Forum,serif;font-weight:400;letter-spacing:.08em;font-size:1rem;color:var(--olive)}
+
+/* MARQUEE */
+.marquee{background:var(--moss);color:var(--sand);overflow:hidden;padding:20px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 38s linear infinite;font-family:Forum,serif;letter-spacing:.24em;text-transform:uppercase;font-size:1.05rem}
+.marquee span{margin:0 28px;opacity:.5}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ABOUT */
+.about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+.about h2,.h2{font-size:clamp(2rem,3.8vw,3.2rem);margin:16px 0 24px}
+.about p{font-size:1.05rem;color:#3b4130;margin-bottom:16px}
+.about .pic{position:relative}
+.about .pic img{border-radius:300px 300px 8px 8px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.about .pic .seal{position:absolute;right:-26px;bottom:40px;width:130px;height:130px;border-radius:50%;background:var(--olive);display:grid;place-items:center;color:var(--cream);text-align:center;font-family:Forum,serif;letter-spacing:.1em;font-size:.72rem;line-height:1.3;box-shadow:0 20px 40px -18px rgba(0,0,0,.45)}
+.about .pic .seal b{display:block;font-size:2.2rem;font-weight:400;letter-spacing:0}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.pillars div{border-top:1px solid var(--line);padding-top:14px}
+.pillars b{font-family:Forum,serif;font-weight:400;letter-spacing:.08em;text-transform:uppercase;font-size:.95rem;display:block;margin-bottom:4px;color:var(--olive)}
+.pillars span{font-size:.93rem;color:#4a5040}
+
+/* DIRECTIONS */
+.dir{background:var(--cream)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:54px;flex-wrap:wrap}
+.head p{max-width:30em;color:#4a5040}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--paper);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(29,33,22,.45)}
+.card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.card div{padding:24px 24px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-family:Forum,serif;font-weight:400;letter-spacing:.1em;text-transform:uppercase;font-size:1.15rem}
+.card p{font-size:.95rem;color:#4a5040;flex:1}
+.card .meta{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--olive);font-weight:500}
+
+/* PATH */
+.path{background:var(--moss);color:var(--cream)}
+.path .eyebrow{color:var(--sand)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:50px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:27px;height:1px;background:rgba(233,225,203,.3)}
+.step{padding-right:20px;position:relative}
+.step i{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--olive);border:1px solid rgba(233,225,203,.4);font-style:normal;font-family:Forum,serif;font-size:1.1rem;margin-bottom:22px;position:relative}
+.step:last-child i{background:var(--sand);color:var(--moss)}
+.step b{font-family:Forum,serif;font-weight:400;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:8px}
+.step span{font-size:.92rem;opacity:.78;display:block}
+
+/* SCHEDULE */
+.tabs{display:inline-flex;background:var(--cream);border-radius:999px;padding:5px;gap:4px}
+.tabs button{border:0;background:none;padding:.8em 1.6em;border-radius:999px;font:500 .78rem Jost;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--olive);color:var(--cream)}
+.sched{display:none;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+.sched.on{display:grid}
+.day{border:1px solid var(--line);border-radius:14px;padding:26px 28px;background:#fff8}
+.day h4{font-family:Forum,serif;font-weight:400;letter-spacing:.2em;font-size:1rem;color:var(--olive);margin-bottom:12px}
+.slot{display:flex;align-items:center;gap:20px;padding:15px 0;border-top:1px solid var(--line);cursor:pointer;transition:.2s}
+.slot:hover{padding-left:8px}
+.slot time{font-family:Forum,serif;font-size:1.5rem;min-width:70px}
+.slot div{flex:1}
+.slot b{font-weight:500;display:block}
+.slot small{color:#5a6050;font-size:.86rem}
+.slot em{font-style:normal;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--olive);border:1px solid var(--olive);border-radius:999px;padding:.4em .9em;white-space:nowrap}
+.slot:hover em{background:var(--olive);color:var(--cream)}
+.where{margin-top:22px;font-size:.92rem;color:#4a5040;display:flex;gap:10px;align-items:center}
+
+/* PRICES */
+.prices{background:var(--olive);color:var(--cream)}
+.prices .eyebrow{color:var(--sand)}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px}
+.price{border:1px solid rgba(233,225,203,.28);border-radius:16px;padding:30px 26px;display:flex;flex-direction:column;gap:10px}
+.price.hot{background:var(--cream);color:var(--moss);border-color:var(--cream)}
+.price small{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+.price b{font-family:Forum,serif;font-weight:400;font-size:2.2rem;line-height:1.1}
+.price b u{text-decoration:none;font-size:.5em;opacity:.7;letter-spacing:.05em}
+.price p{font-size:.92rem;opacity:.85;flex:1}
+.price s{opacity:.6}
+.price .btn{align-self:flex-start;padding:.8em 1.3em;font-size:.72rem;margin-top:8px}
+.note{margin-top:26px;font-size:.85rem;opacity:.7}
+
+/* TEAM */
+.team .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.team .portrait{position:relative}
+.team .portrait img{border-radius:10px;aspect-ratio:4/3.2;object-fit:cover;width:100%}
+.team .portrait::before{content:"";position:absolute;inset:auto -22px -22px auto;width:60%;height:70%;background:var(--sand);border-radius:10px;z-index:-1}
+.team blockquote{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.6rem;line-height:1.35;color:var(--olive);margin:26px 0;padding-left:24px;border-left:2px solid var(--sand)}
+.teachers{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.teachers div{background:var(--cream);border-radius:12px;padding:18px 20px}
+.teachers b{font-family:Forum,serif;font-weight:400;letter-spacing:.08em;display:block}
+.teachers span{font-size:.88rem;color:#4a5040}
+
+/* EVENTS */
+.events{background:var(--ink);color:var(--cream)}
+.events .eyebrow{color:var(--sand)}
+.egrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:280px 280px;gap:16px;margin-top:50px}
+.ev{position:relative;border-radius:12px;overflow:hidden}
+.ev img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.ev:hover img{transform:scale(1.05)}
+.ev::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(20,22,14,.88))}
+.ev div{position:absolute;left:22px;right:22px;bottom:20px;z-index:2}
+.ev h3{font-family:Forum,serif;font-weight:400;letter-spacing:.12em;text-transform:uppercase;font-size:1.25rem}
+.ev p{font-size:.9rem;opacity:.85}
+.ev.big{grid-row:span 2}
+.ev.big h3{font-size:1.7rem}
+
+/* KIDS */
+.kids{background:var(--cream)}
+.kids .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.kpics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kpics img{border-radius:12px;object-fit:cover;width:100%;height:100%}
+.kpics img:first-child{grid-column:span 2;aspect-ratio:16/9}
+.kpics img:not(:first-child){aspect-ratio:1}
+.kgroups{display:grid;gap:10px;margin:26px 0 30px}
+.kgroups div{display:flex;justify-content:space-between;align-items:center;background:var(--paper);border-radius:10px;padding:14px 18px}
+.kgroups b{font-family:Forum,serif;font-weight:400;letter-spacing:.06em}
+.kgroups span{font-size:.88rem;color:#4a5040}
+.plus{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.plus span{font-size:.82rem;border:1px solid var(--olive);color:var(--olive);border-radius:999px;padding:.35em .9em}
+
+/* REVIEW */
+.review{background:var(--paper);text-align:center}
+.review .mark{width:64px;height:64px;margin:0 auto 26px;filter:brightness(0) saturate(100%) invert(39%) sepia(12%) saturate(1100%) hue-rotate(34deg) brightness(92%)}
+.review q{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(1.4rem,2.6vw,2.1rem);line-height:1.35;max-width:24em;margin:0 auto;color:var(--moss)}
+.review cite{display:block;margin-top:24px;font-style:normal;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--olive)}
+
+/* GALLERY */
+.gallery{padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:var(--ink)}
+.gallery img{aspect-ratio:1;object-fit:cover;width:100%;filter:saturate(.9);transition:.4s}
+.gallery img:hover{filter:none}
+
+/* BOOK */
+.book{background:var(--olive);color:var(--cream)}
+.book .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}
+.book .eyebrow{color:var(--sand)}
+.book p{opacity:.88;margin-bottom:14px}
+.form{background:var(--paper);color:var(--ink);border-radius:18px;padding:36px}
+.q{margin-bottom:22px}
+.q>label{display:block;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;margin-bottom:10px;color:var(--olive)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.6em 1.1em;font:400 .9rem Jost;cursor:pointer;transition:.2s;color:var(--ink)}
+.chips button:hover{border-color:var(--olive)}
+.chips button.on{background:var(--olive);color:var(--cream);border-color:var(--olive)}
+.form input{width:100%;border:1px solid var(--line);border-radius:10px;padding:.85em 1em;font:400 1rem Jost;background:#fff}
+.form input:focus{outline:2px solid var(--olive);border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.summary{background:var(--cream);border-radius:10px;padding:14px 16px;font-size:.9rem;color:#3b4130;margin-bottom:18px;min-height:3em}
+.form .btn{width:100%;justify-content:center;padding:1.15em}
+
+/* CONTACT */
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.places{display:grid;gap:16px;margin-top:30px}
+.place{border:1px solid var(--line);border-radius:14px;padding:24px 26px;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.place b{font-family:Forum,serif;font-weight:400;letter-spacing:.06em;font-size:1.15rem;display:block}
+.place span{font-size:.9rem;color:#4a5040}
+.place a{white-space:nowrap;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid;color:var(--olive);font-weight:500}
+.socials{display:grid;gap:0;margin-top:30px}
+.socials a{display:flex;justify-content:space-between;padding:18px 0;border-top:1px solid var(--line);font-size:1.02rem;transition:.2s}
+.socials a:hover{padding-left:8px;color:var(--olive)}
+.socials a span{color:#7a806e;font-size:.9rem}
+
+footer{background:var(--moss);color:var(--sand);padding:50px 0;font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.4)}
+.wa-float svg{width:30px;fill:#fff}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+  section{padding:80px 0}
+  .links{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;background:var(--moss);padding:24px;gap:20px}
+  .links.open{display:flex}
+  .burger{display:block}
+  .hero .wrap,.about .wrap,.team .wrap,.kids .wrap,.book .wrap,.contact .wrap{grid-template-columns:1fr;gap:46px}
+  .collage{height:460px}.collage .moon{width:320px;height:320px}
+  .cards{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr;gap:26px}.steps::before{display:none}
+  .step{display:grid;grid-template-columns:54px 1fr;gap:0 18px}.step i{margin:0;grid-row:span 2}
+  .sched{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:1fr 1fr}
+  .egrid{grid-template-columns:1fr 1fr;grid-template-rows:240px 240px 240px}
+  .ev.big{grid-row:auto;grid-column:span 2}
+  .gallery{grid-template-columns:repeat(3,1fr)}
+  .about .pic .seal{right:10px}
+}
+@media(max-width:600px){
+  .cards,.pgrid,.teachers,.pillars,.two{grid-template-columns:1fr}
+  .egrid{grid-template-columns:1fr;grid-template-rows:none}
+  .ev,.ev.big{grid-column:auto;height:260px}
+  .collage{height:380px}.collage .moon{width:250px;height:250px}
+  .collage .tag{display:none}
+  .stats{gap:26px}
+  .form{padding:24px}
+  .place{flex-direction:column;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.marquee div{animation:none}.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark"></span><span><b>FRANK VALDES</b><small>dance academy</small></span></a>
+    <div class="links" id="links">
+      <a href="#about">Академия</a>
+      <a href="#schedule">Расписание</a>
+      <a href="#prices">Цены</a>
+      <a href="#kids">Детям</a>
+      <a href="#events">Вечеринки</a>
+      <a href="#contact">Контакты</a>
+      <a class="btn light" href="#book">Пробное занятие</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+  </div>
+</nav>
+
+<header class="hero grain" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Танцевальная академия · Алматы</span>
+      <h1 class="disp">Кубинская сальса <span class="it">для души</span></h1>
+      <p class="lead">Уже 11 лет мы привозим в Алматы настоящую кубинскую танцевальную культуру: касино, Rueda de Casino, живая музыка и вечеринки. Занимаемся по авторской программе, учим и взрослых, и детей.</p>
+      <div class="cta">
+        <a class="btn light" href="#book">Записаться на пробное · 4 000 ₸</a>
+        <a class="btn ghost" href="#schedule">Расписание</a>
+      </div>
+      <div class="stats">
+        <div><b>11</b><span>лет в Алматы</span></div>
+        <div><b>с 0</b><span>до продвинутого</span></div>
+        <div><b>4+</b><span>лет — детские группы</span></div>
+      </div>
+    </div>
+    <div class="collage">
+      <div class="moon"></div>
+      <figure class="a"><img src="img/studio-couple.jpg" alt="Пара танцует сальсу в зале академии"></figure>
+      <figure class="b"><img src="img/rueda-live.jpg" alt="Rueda de Casino под живую музыку"></figure>
+      <div class="tag"><b>Rueda de Casino</b>Танцуем в круге под живую кубинскую музыку</div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div>
+  Casino<span>✦</span>Rueda de Casino<span>✦</span>Son<span>✦</span>Afro-Cuban<span>✦</span>Cha-cha-chá<span>✦</span>Live music<span>✦</span>Échale Salsita<span>✦</span>Grand Social<span>✦</span>
+  Casino<span>✦</span>Rueda de Casino<span>✦</span>Son<span>✦</span>Afro-Cuban<span>✦</span>Cha-cha-chá<span>✦</span>Live music<span>✦</span>Échale Salsita<span>✦</span>Grand Social<span>✦</span>
+</div></div>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="pic rv">
+      <img src="img/class-bw.jpg" alt="Занятие в академии Frank Valdes">
+      <div class="seal"><div><b>11</b>лет<br>сальсы</div></div>
+    </div>
+    <div class="rv">
+      <span class="eyebrow">Об академии</span>
+      <h2 class="disp">Не просто шаги, <span class="it">а целая культура</span></h2>
+      <p>Сальса не появилась из ниоткуда: за ней стоит история кубинской музыки, её жанров и ритмов. Поэтому на наших занятиях мы учим не только фигурам, но и музыке, структуре песни, ведению и чувству партнёра.</p>
+      <p>Кто-то проектирует здания, кто-то лечит людей, пишет код или учит детей. А вечером все они встречаются у нас на танцполе. Ученики называют это «сальса-семьёй».</p>
+      <div class="pillars">
+        <div><b>Авторская программа</b><span>Понятный путь от первого шага до продвинутой группы</span></div>
+        <div><b>Кубинский стиль</b><span>Касино и руэда так, как танцуют на Кубе</span></div>
+        <div><b>Живая музыка</b><span>Вечера и интенсивы с кубинскими музыкантами</span></div>
+        <div><b>Сообщество</b><span>Вечеринки, выезды и друзья по интересам</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dir" id="directions">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="eyebrow">Направления</span><h2 class="h2 disp">Что можно танцевать</h2></div>
+      <p>Приходите без пары и без опыта: в группах постоянно меняемся партнёрами, а преподаватели подстраиваются под каждого.</p>
+    </div>
+    <div class="cards">
+      <article class="card rv"><img src="img/lesson-pair.jpg" alt="Занятие по сальсе"><div><span class="meta">Взрослые · группы</span><h3>Кубинская сальса</h3><p>Касино — парный танец, который танцуют на вечеринках по всему миру. Ведение, фигуры, музыкальность, стиль.</p></div></article>
+      <article class="card rv"><img src="img/rueda-live.jpg" alt="Rueda de Casino"><div><span class="meta">Проект Rueda Manía</span><h3>Rueda de Casino</h3><p>Сальса в круге: пары меняются по команде ведущего. Самый весёлый способ почувствовать кубинский ритм.</p></div></article>
+      <article class="card rv"><img src="img/kids-ballet.jpg" alt="Детская группа"><div><span class="meta">Дети от 4 лет</span><h3>FVDS Kids</h3><p>Детские танцы: координация, музыкальность и уверенность в себе. Группы по возрасту, занятия ведёт Валерия Шавела.</p></div></article>
+      <article class="card rv"><img src="img/show-couple.jpg" alt="Пара на сцене"><div><span class="meta">1–2 человека</span><h3>Индивидуально</h3><p>Свадебный танец, подготовка к выступлению или быстрый старт: занятие под вашу цель и ваш график.</p></div></article>
+      <article class="card rv"><img src="img/red-show.jpg" alt="Шоу-номер"><div><span class="meta">Выходные</span><h3>Интенсивы</h3><p>Afro, Cha-cha-chá, руэда под живую музыку и мастер-классы. Анонсы — в нашем Telegram-канале.</p></div></article>
+      <article class="card rv"><img src="img/party-floor.jpg" alt="Сальса-вечеринка"><div><span class="meta">Для всех</span><h3>Вечеринки</h3><p>Échale Salsita, Grand Social, «Сальса на районе»: место, где можно потанцевать с новыми людьми.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="path">
+  <div class="wrap">
+    <span class="eyebrow">Авторская программа</span>
+    <h2 class="h2 disp">Ваш путь <span class="it">в сальсе</span></h2>
+    <div class="steps">
+      <div class="step rv"><i>0</i><b>Пробное</b><span>Знакомимся, ставим базовый шаг и подбираем группу</span></div>
+      <div class="step rv"><i>1</i><b>1 месяц</b><span>Базовые фигуры, ведение и следование, счёт под музыку</span></div>
+      <div class="step rv"><i>4</i><b>4 месяца</b><span>Связки, повороты, первые вечеринки без страха</span></div>
+      <div class="step rv"><i>6</i><b>6 месяцев</b><span>Свобода в паре, руэда, стиль и музыкальность</span></div>
+      <div class="step rv"><i>2+</i><b>2 года</b><span>Продвинутая группа: сложные фигуры, шоу и импровизация</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="schedule" id="schedule">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="eyebrow">Расписание</span><h2 class="h2 disp">Когда занятия</h2></div>
+      <div class="tabs" role="tablist">
+        <button class="on" data-t="adult">Взрослые</button>
+        <button data-t="kids">Дети</button>
+      </div>
+    </div>
+    <div class="sched on rv" id="t-adult">
+      <div class="day"><h4>ПН · СР</h4>
+        <div class="slot" data-g="Взрослые · начинающие (от 6 мес) · Пн/Ср 19:00"><time>19:00</time><div><b>Начинающие</b><small>группа от 6 месяцев</small></div><em>Записаться</em></div>
+        <div class="slot" data-g="Взрослые · продвинутые (от 2 лет) · Пн/Ср 20:00"><time>20:00</time><div><b>Продвинутые</b><small>группа от 2 лет</small></div><em>Записаться</em></div>
+      </div>
+      <div class="day"><h4>ВТ · ЧТ</h4>
+        <div class="slot" data-g="Взрослые · начинающие (от 4 мес) · Вт/Чт 19:00"><time>19:00</time><div><b>Начинающие</b><small>группа от 4 месяцев</small></div><em>Записаться</em></div>
+        <div class="slot" data-g="Взрослые · начинающие (от 1 мес) · Вт/Чт 20:00"><time>20:00</time><div><b>Начинающие</b><small>группа от 1 месяца</small></div><em>Записаться</em></div>
+      </div>
+      <p class="where">📍 Взрослые группы: ул. Абдуллиных, 38</p>
+    </div>
+    <div class="sched" id="t-kids">
+      <div class="day"><h4>ПН · СР</h4>
+        <div class="slot" data-g="Дети · группа от 4 лет · Пн/Ср 18:00"><time>18:00</time><div><b>Детская группа</b><small>от 4 лет</small></div><em>Записаться</em></div>
+      </div>
+      <div class="day"><h4>ВТ · ЧТ</h4>
+        <div class="slot" data-g="Дети · группа 6–7 лет · Вт/Чт 18:00"><time>18:00</time><div><b>Детская группа</b><small>6–7 лет</small></div><em>Записаться</em></div>
+        <div class="slot" data-g="Дети · группа 8–12 лет · Вт/Чт 19:00"><time>19:00</time><div><b>Детская группа</b><small>8–12 лет</small></div><em>Записаться</em></div>
+      </div>
+      <p class="where">📍 Детские группы: ул. Барибаева, 43/7 · преподаватель Валерия Шавела</p>
+    </div>
+  </div>
+</section>
+
+<section class="prices grain" id="prices">
+  <div class="wrap">
+    <span class="eyebrow">Цены</span>
+    <h2 class="h2 disp">Абонементы</h2>
+    <div class="pgrid">
+      <div class="price hot rv"><small>Первый шаг</small><b>4 000 <u>₸</u></b><p>Пробное занятие: знакомство со школой, базовый шаг и подбор группы.</p><a class="btn" href="#book" data-pick="Пробное занятие">Записаться</a></div>
+      <div class="price rv"><small>Взрослые группы</small><b>28 000 <u>₸</u></b><p>Абонемент на 8 занятий, 2 раза в неделю.</p><a class="btn light" href="#book" data-pick="Абонемент взрослый">Выбрать</a></div>
+      <div class="price rv"><small>Парой</small><b>50 000 <u>₸</u></b><p>Два взрослых абонемента для пары <s>56 000 ₸</s>.</p><a class="btn light" href="#book" data-pick="Абонемент для пары">Выбрать</a></div>
+      <div class="price rv"><small>Детские группы</small><b>25 000 <u>₸</u></b><p>Абонемент на 8 занятий для детей от 4 лет.</p><a class="btn light" href="#book" data-pick="Детский абонемент">Выбрать</a></div>
+    </div>
+    <p class="note">Индивидуальные занятия: от 13 000 ₸/час за 1–2 человек. Цены по данным из Instagram, актуальные уточняйте у администратора.</p>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <div class="wrap">
+    <div class="portrait rv"><img src="img/team-duo.jpg" alt="Преподаватели Frank Valdes Dance Academy"></div>
+    <div class="rv">
+      <span class="eyebrow">Основатель</span>
+      <h2 class="h2 disp">Frank Valdes <span class="it">Lopez</span></h2>
+      <p>Основатель академии, педагог и артист театра. Со Франком вы научитесь танцевать для души: он объясняет не только «как», но и «почему», от структуры кубинской песни до роли партнёра в паре.</p>
+      <blockquote>«Сальса — это музыка, которая заставляет улыбаться, и танец, в котором эмоции невозможно скрыть».</blockquote>
+      <div class="teachers">
+        <div><b>Frank Valdes</b><span>Взрослые группы, Rueda de Casino, индивидуальные</span></div>
+        <div><b>Валерия Шавела</b><span>Детские группы FVDS Kids</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="events" id="events">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="eyebrow">Вечеринки и события</span><h2 class="h2 disp">Танцуем <span class="it">не только в зале</span></h2></div>
+      <a class="btn ghost" href="https://t.me/+kR8ndP-o4zdjNTAy" target="_blank" rel="noopener">Анонсы в Telegram</a>
+    </div>
+    <div class="egrid">
+      <div class="ev big rv"><img src="img/white-party.jpg" alt="Вечеринка в белом"><div><h3>Сальса-семья</h3><p>Выезды, фотосессии и вечеринки в белом: сообщество, в котором легко найти друзей</p></div></div>
+      <div class="ev rv"><img src="img/party-floor.jpg" alt="Échale Salsita"><div><h3>Échale Salsita</h3><p>Регулярные сальса-вечеринки FVDA</p></div></div>
+      <div class="ev rv"><img src="img/red-show.jpg" alt="Grand Social"><div><h3>Grand Social</h3><p>Большой вечер сальсы с оркестром Talento de Cuba</p></div></div>
+      <div class="ev rv"><img src="img/rueda-live.jpg" alt="Rueda live"><div><h3>Rueda · Live music</h3><p>Интенсивы по руэде под живую музыку</p></div></div>
+      <div class="ev rv"><img src="img/group-joy.jpg" alt="Сальса на районе"><div><h3>Сальса на районе</h3><p>Собираемся своей компанией и танцуем</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="kids" id="kids">
+  <div class="wrap">
+    <div class="kpics rv">
+      <img src="img/kids-stage.jpg" alt="Дети на сцене">
+      <img src="img/kids-ballet.jpg" alt="Детская группа на занятии">
+      <img src="img/kid-fun.jpg" alt="Ученица FVDS Kids">
+    </div>
+    <div class="rv">
+      <span class="eyebrow">FVDS Kids</span>
+      <h2 class="h2 disp">Танцы <span class="it">для детей</span></h2>
+      <p>На занятиях дети знакомятся с танцем, учатся работать в команде и постепенно осваивают новые движения. Всё по возрасту и в игровой форме.</p>
+      <div class="kgroups">
+        <div><b>от 4 лет</b><span>Пн · Ср, 18:00</span></div>
+        <div><b>6–7 лет</b><span>Вт · Чт, 18:00</span></div>
+        <div><b>8–12 лет</b><span>Вт · Чт, 19:00</span></div>
+      </div>
+      <div class="plus"><span>Координация +100</span><span>Зажимы −100</span><span>Уверенность в себе</span><span>Выступления на сцене</span></div>
+      <p style="margin-top:28px"><a class="btn" href="#book" data-pick="Детская группа">Записать ребёнка</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="review">
+  <div class="wrap rv">
+    <div class="mark"></div>
+    <q>Школа Франка — это не только про танцы, это сальса-family. Здесь профессионализм соединяется с душевностью, и всё подаётся с любовью.</q>
+    <cite>Татьяна · занимается 1,5 года</cite>
+  </div>
+</section>
+
+<div class="gallery">
+  <img src="img/community.jpg" alt=""><img src="img/studio-couple.jpg" alt=""><img src="img/class-wide.jpg" alt=""><img src="img/show-couple.jpg" alt=""><img src="img/frank-portrait.jpg" alt=""><img src="img/kids-ballet.jpg" alt="">
+</div>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Запись</span>
+      <h2 class="h2 disp">Первое занятие <span class="it">за 4 000 ₸</span></h2>
+      <p>Выберите, что вам интересно, и нажмите кнопку: заявка придёт администратору в WhatsApp уже заполненной. Мы ответим, подтвердим время и расскажем, что взять с собой.</p>
+      <p>Пара не нужна. Опыт не нужен. Нужна удобная обувь и желание улыбаться.</p>
+    </div>
+    <div class="form rv">
+      <div class="q"><label>Кто будет заниматься</label><div class="chips" data-k="who">
+        <button class="on">Я, взрослый</button><button>Мы парой</button><button>Ребёнок</button></div></div>
+      <div class="q"><label>Формат</label><div class="chips" data-k="what">
+        <button class="on">Пробное занятие</button><button>Абонемент</button><button>Индивидуально</button><button>Rueda / интенсив</button></div></div>
+      <div class="q"><label>Опыт</label><div class="chips" data-k="lvl">
+        <button class="on">С нуля</button><button>Немного танцевал(а)</button><button>Танцую давно</button></div></div>
+      <div class="q"><label>Удобные дни</label><div class="chips" data-k="days" data-multi>
+        <button>Пн · Ср</button><button>Вт · Чт</button><button>Любые</button></div></div>
+      <div class="q two"><div><label style="display:block;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;margin-bottom:10px;color:var(--olive)">Имя</label><input id="name" placeholder="Как к вам обращаться"></div><div><label style="display:block;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;margin-bottom:10px;color:var(--olive)">Группа</label><input id="slot" placeholder="Можно выбрать в расписании"></div></div>
+      <div class="summary" id="sum"></div>
+      <a class="btn" id="go" target="_blank" rel="noopener">Отправить заявку в WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Контакты</span>
+      <h2 class="h2 disp">Приходите <span class="it">в гости</span></h2>
+      <div class="places">
+        <div class="place"><div><b>ул. Абдуллиных, 38</b><span>Взрослые группы · Пн–Чт, 19:00 и 20:00</span></div><a href="https://2gis.kz/almaty/geo/70000001020590863" target="_blank" rel="noopener">Открыть в 2ГИС</a></div>
+        <div class="place"><div><b>ул. Барибаева, 43/7</b><span>Детские группы · Пн–Чт, с 18:00</span></div><a href="https://2gis.kz/almaty/search/%D0%91%D0%B0%D1%80%D0%B8%D0%B1%D0%B0%D0%B5%D0%B2%D0%B0%2043%2F7" target="_blank" rel="noopener">Открыть в 2ГИС</a></div>
+      </div>
+    </div>
+    <div class="socials rv">
+      <a href="https://wa.me/77026210453" target="_blank" rel="noopener">WhatsApp <span>+7 702 621 04 53</span></a>
+      <a href="tel:+77026210453">Позвонить <span>+7 702 621 04 53</span></a>
+      <a href="https://www.instagram.com/fv.dance.academy/" target="_blank" rel="noopener">Instagram <span>@fv.dance.academy</span></a>
+      <a href="https://t.me/+kR8ndP-o4zdjNTAy" target="_blank" rel="noopener">Telegram-канал <span>анонсы и новости</span></a>
+      <a href="https://t.me/ruedamaniaalmaty" target="_blank" rel="noopener">Rueda Manía Almaty <span>t.me/ruedamaniaalmaty</span></a>
+      <a href="https://youtube.com/@frankvaldesdancestudio9142" target="_blank" rel="noopener">YouTube <span>видео и разборы</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark"></span><span><b>FRANK VALDES</b><small>dance academy</small></span></a>
+    <span>© 2026 Frank Valdes Dance Academy · Алматы</span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/77026210453" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4ZM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></a>
+
+<script>
+const WA='77026210453';
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+document.getElementById('burger').onclick=()=>document.getElementById('links').classList.toggle('open');
+document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>document.getElementById('links').classList.remove('open'));
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// schedule tabs
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.sched').forEach(s=>s.classList.toggle('on',s.id==='t-'+b.dataset.t));
+  document.querySelectorAll('.sched.on .rv').forEach(el=>el.classList.add('in'));
+});
+
+// booking form
+const state={who:'Я, взрослый',what:'Пробное занятие',lvl:'С нуля',days:[]};
+function setChip(k,val){
+  const g=document.querySelector(`.chips[data-k="${k}"]`);
+  g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.textContent===val));
+  state[k]=val;
+}
+document.querySelectorAll('.chips').forEach(g=>{
+  const k=g.dataset.k, multi=g.hasAttribute('data-multi');
+  g.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    if(multi){b.classList.toggle('on');state[k]=[...g.querySelectorAll('.on')].map(x=>x.textContent)}
+    else setChip(k,b.textContent);
+    upd();
+  });
+});
+const nameI=document.getElementById('name'),slotI=document.getElementById('slot');
+[nameI,slotI].forEach(i=>i.oninput=upd);
+function upd(){
+  const lines=[
+    'Здравствуйте! Хочу записаться в Frank Valdes Dance Academy.',
+    `Кто: ${state.who}`,
+    `Формат: ${state.what}`,
+    `Опыт: ${state.lvl}`,
+    state.days.length?`Удобные дни: ${state.days.join(', ')}`:'',
+    slotI.value?`Группа: ${slotI.value}`:'',
+    nameI.value?`Меня зовут ${nameI.value}.`:''
+  ].filter(Boolean);
+  document.getElementById('sum').innerHTML=lines.slice(1).join('<br>');
+  document.getElementById('go').href=`https://wa.me/${WA}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+// slot click -> prefill
+document.querySelectorAll('.slot').forEach(s=>s.onclick=()=>{
+  slotI.value=s.dataset.g;
+  setChip('who',s.dataset.g.startsWith('Дети')?'Ребёнок':'Я, взрослый');
+  upd();document.getElementById('book').scrollIntoView({behavior:'smooth'});
+});
+// price buttons -> prefill
+document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{
+  const p=a.dataset.pick;
+  if(p==='Пробное занятие')setChip('what','Пробное занятие');
+  else if(p.includes('пары')){setChip('who','Мы парой');setChip('what','Абонемент')}
+  else if(p.includes('Детск')){setChip('who','Ребёнок');setChip(p==='Детская группа'?'what':'what',p==='Детская группа'?'Пробное занятие':'Абонемент')}
+  else setChip('what','Абонемент');
+  upd();
+}));
+upd();
+</script>
+</body>
+</html>
