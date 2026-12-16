@@ -18,6 +18,8 @@
   --wrap:1200px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+*,*::before,*::after,input,select,button{font-variant-numeric:lining-nums!important;font-feature-settings:'lnum' 1!important}
+.num,.num *{font-variant-numeric:lining-nums tabular-nums!important;font-feature-settings:'lnum' 1,'tnum' 1!important}
 html{scroll-behavior:smooth;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
 body{font:400 16px/1.65 var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
