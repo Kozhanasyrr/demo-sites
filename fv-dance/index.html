@@ -39,11 +39,11 @@ nav{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
 nav.solid{background:rgba(44,49,33,.94);backdrop-filter:blur(10px)}
 .brand{display:flex;align-items:center;gap:12px;color:var(--cream)}
-.brand b{font-family:Forum,serif;font-weight:400;letter-spacing:.3em;font-size:.95rem;line-height:1.1}
+.brand b{white-space:nowrap;font-family:Forum,serif;font-weight:400;letter-spacing:.3em;font-size:.95rem;line-height:1.1}
 .brand small{display:block;font-size:.62rem;letter-spacing:.32em;opacity:.75;font-weight:400}
 .links{display:flex;gap:30px;align-items:center;color:var(--cream);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
 .links a:not(.btn){opacity:.85}.links a:not(.btn):hover{opacity:1}
-.links .btn{padding:.75em 1.3em;font-size:.72rem}
+.links .btn{white-space:nowrap;padding:.75em 1.3em;font-size:.72rem}
 .burger{display:none;background:none;border:0;color:var(--cream);font-size:1.6rem;cursor:pointer}
 
 /* HERO */
@@ -233,11 +233,13 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s}
 .rv.in{opacity:1;transform:none}
 
-@media(max-width:980px){
-  section{padding:80px 0}
+@media(max-width:1120px){
   .links{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;background:var(--moss);padding:24px;gap:20px}
   .links.open{display:flex}
   .burger{display:block}
+}
+@media(max-width:980px){
+  section{padding:80px 0}
   .hero .wrap,.about .wrap,.team .wrap,.kids .wrap,.book .wrap,.contact .wrap{grid-template-columns:1fr;gap:46px}
   .collage{height:460px}.collage .moon{width:320px;height:320px}
   .cards{grid-template-columns:1fr 1fr}
