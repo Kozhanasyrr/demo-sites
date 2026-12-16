@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Next Door coffee&amp;bakery — кофейня по соседству в Алматы</title>
 <meta name="description" content="Кофе, завтраки, своя выпечка, десерты и обеды. Две кофейни в Алматы: ЖК Novella (Байзакова, 225) и БЦ Globus (Абая, 109в). Предзаказ навынос в WhatsApp.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
@@ -188,7 +189,11 @@ nav .btn:hover{background:var(--wine);border-color:var(--wine);color:#fff}
 .spot .links{display:flex;gap:18px;margin-top:20px;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 .spot .links a{border-bottom:1px solid currentColor;padding-bottom:3px}
 .map{min-height:520px;position:relative;background:var(--stone)}
-.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#map{position:absolute;inset:0;z-index:0}
+.pin{background:var(--ink);color:var(--paper);font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:9px 11px;white-space:nowrap;position:relative;box-shadow:0 6px 18px rgba(0,0,0,.25);transform:translate(-50%,-100%);display:inline-block;margin-top:-10px}
+.pin::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+.pin.on{background:var(--wine)}.pin.on::after{border-top-color:var(--wine)}
+.leaflet-div-icon{background:none;border:0}
 @media(max-width:900px){.spots{grid-template-columns:1fr}.map{min-height:380px}}
 
 /* footer */
@@ -371,20 +376,20 @@ body.open .drawer{transform:none}
     </div>
     <div class="spots reveal">
       <div>
-        <div class="spot" role="button" tabindex="0" aria-pressed="true" data-q="улица Байзакова 225, Алматы">
+        <div class="spot" role="button" tabindex="0" aria-pressed="true" data-i="0">
           <h3>ЖК Novella</h3>
           <div class="addr">ул. Байзакова, 225</div>
           <div class="meta"><span><b>08:00–23:00</b> ежедневно</span><span><b>4.6 ★</b> 636 оценок</span></div>
           <div class="links"><a href="https://2gis.kz/almaty/firm/70000001050738563" target="_blank" rel="noopener">Маршрут в 2GIS</a><a href="https://wa.me/77079996789" target="_blank" rel="noopener">Написать</a></div>
         </div>
-        <div class="spot" role="button" tabindex="0" aria-pressed="false" data-q="проспект Абая 109в, Алматы">
+        <div class="spot" role="button" tabindex="0" aria-pressed="false" data-i="1">
           <h3>БЦ Globus</h3>
           <div class="addr">пр. Абая, 109в, 1 этаж</div>
           <div class="meta"><span><b>07:45–20:00</b></span><span><b>4.8 ★</b> 176 оценок</span></div>
           <div class="links"><a href="https://2gis.kz/almaty/firm/70000001056922835" target="_blank" rel="noopener">Маршрут в 2GIS</a><a href="https://wa.me/77079996789" target="_blank" rel="noopener">Написать</a></div>
         </div>
       </div>
-      <div class="map"><iframe id="map" title="Карта" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%91%D0%B0%D0%B9%D0%B7%D0%B0%D0%BA%D0%BE%D0%B2%D0%B0%20225%2C%20%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B&z=16&output=embed"></iframe></div>
+      <div class="map"><div id="map"></div></div>
     </div>
   </div>
 </section>
@@ -436,6 +441,7 @@ body.open .drawer{transform:none}
   <div class="ft"><a class="btn btn-dark" id="send" href="#" target="_blank" rel="noopener">Отправить бариста в WhatsApp</a><p>Бариста подтвердит заказ и сумму в ответном сообщении</p></div>
 </aside>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const WA='77079996789';
 const MENU={
@@ -482,8 +488,14 @@ const open=v=>document.body.classList.toggle('open',v);
 $('#cartBtn').onclick=()=>open(true);$('#close').onclick=()=>open(false);$('#scrim').onclick=()=>open(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
 render('Кофе');
-// map switch
-document.querySelectorAll('.spot').forEach(s=>s.addEventListener('click',e=>{if(e.target.closest('a'))return;document.querySelectorAll('.spot').forEach(x=>x.setAttribute('aria-pressed',x==s));$('#map').src='https://maps.google.com/maps?q='+encodeURIComponent(s.dataset.q)+'&z=16&output=embed'}));
+// map: both cafés (coords from 2GIS)
+const SP=[{n:'Next Door · Novella',ll:[43.247248,76.911931]},{n:'Next Door · Globus',ll:[43.240533,76.90614]}];
+const map=L.map('map',{scrollWheelZoom:false,zoomControl:true}).setView([43.2439,76.909],15);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap, &copy; CARTO',maxZoom:19}).addTo(map);
+const mk=SP.map((p,i)=>L.marker(p.ll,{icon:L.divIcon({className:'',html:`<span class="pin${i?'':' on'}">${p.n}</span>`,iconSize:[0,0]})}).addTo(map).on('click',()=>pick(i)));
+map.fitBounds(L.latLngBounds(SP.map(p=>p.ll)).pad(.35));
+function pick(i){document.querySelectorAll('.spot').forEach(x=>x.setAttribute('aria-pressed',x.dataset.i==i));mk.forEach((m,j)=>m.getElement().querySelector('.pin').classList.toggle('on',j==i));map.flyTo(SP[i].ll,16,{duration:.8})}
+document.querySelectorAll('.spot').forEach(s=>{s.addEventListener('click',e=>{if(e.target.closest('a'))return;pick(+s.dataset.i)});s.addEventListener('keydown',e=>{if(e.key==='Enter')pick(+s.dataset.i)})});
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
