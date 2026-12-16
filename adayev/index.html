@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADAYEV · Art jewelry — ювелирная мастерская в Алматы</title>
+<meta name="description" content="Ювелирные украшения ручной работы на заказ: золото, серебро, натуральные камни, казахский орнамент. Ремонт и чистка. Алматы, пр. Назарбаева 103.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&family=Tenor+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --ink:#0b1210; --deep:#0c1a16; --deep2:#11231e; --line:rgba(214,190,140,.18);
+  --gold:#c9a96a; --gold2:#e3cb95; --paper:#f4efe6; --paper2:#ebe4d7; --stone:#8a8f88; --text:#d9d4c8;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',system-ui,sans-serif; --mark:'Tenor Sans',var(--sans);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font:300 17px/1.65 var(--sans);font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.eyebrow{font:400 12px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;color:#f3ecdd}
+h2{font-size:clamp(38px,5vw,64px)}
+h2 em,h1 em{font-style:italic;color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:17px 28px;border:1px solid var(--gold);font:400 13px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;transition:.25s}
+.btn.solid{background:var(--gold);color:var(--ink)}
+.btn.solid:hover{background:var(--gold2)}
+.btn.ghost{color:var(--gold2)}
+.btn.ghost:hover{background:rgba(201,169,106,.1)}
+.btn svg{width:18px;height:18px}
+
+/* wordmark */
+.mark{font-family:var(--mark);letter-spacing:.28em;color:var(--gold2);font-size:22px;line-height:1;display:inline-flex;flex-direction:column;align-items:center}
+.mark small{font:300 10px/1 var(--sans);letter-spacing:.42em;color:var(--stone);margin-top:7px;text-transform:lowercase}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.3s;border-bottom:1px solid transparent}
+header.solid{background:rgba(11,18,16,.92);backdrop-filter:blur(10px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:84px}
+.nav nav{display:flex;gap:34px;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.nav nav a{opacity:.8}.nav nav a:hover{opacity:1;color:var(--gold2)}
+.nav .btn{padding:13px 20px;font-size:12px}
+@media(max-width:900px){.nav nav{display:none}.nav .btn span{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;background:radial-gradient(120% 90% at 80% 40%,#123029 0%,var(--deep) 45%,var(--ink) 100%);overflow:hidden}
+.hero .copy{padding:170px 40px 90px max(32px,calc((100vw - 1240px)/2 + 32px));display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(48px,6.4vw,96px);margin:26px 0 28px}
+.hero p.lead{max-width:470px;font-size:19px;color:#c7c2b6}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.hero .facts{display:flex;gap:44px;margin-top:64px;padding-top:28px;border-top:1px solid var(--line);max-width:520px}
+.hero .facts b{display:block;font:400 34px/1 var(--serif);color:var(--gold2)}
+.hero .facts span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--stone)}
+.hero .pic{position:relative}
+.hero .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.hero .pic{background:#0d1c17}
+@media(min-width:901px){.hero .pic img{object-fit:contain;padding:110px 0 40px}}
+.hero .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--deep) 0%,rgba(12,26,22,0) 22%),linear-gradient(0deg,rgba(11,18,16,.7),transparent 35%)}
+.hero .cap{position:absolute;right:32px;bottom:34px;z-index:2;text-align:right;font:italic 400 18px/1.3 var(--serif);color:#cfc6b2}
+.hero .cap small{display:block;font:400 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:8px;font-style:normal}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero .pic{height:62vh;order:-1}.hero .pic::after{background:linear-gradient(0deg,var(--deep) 0%,transparent 45%)}.hero .copy{padding:0 24px 70px;margin-top:-90px}.hero .facts{gap:26px}.hero .cap{display:none}}
+
+/* ticker */
+.ticker{border-block:1px solid var(--line);overflow:hidden;background:var(--ink)}
+.ticker div{display:flex;gap:56px;padding:22px 0;white-space:nowrap;animation:tick 40s linear infinite;width:max-content}
+.ticker span{font:italic 400 22px/1 var(--serif);color:#bdb6a6}
+.ticker span::before{content:"◆";font-style:normal;font-size:9px;color:var(--gold);margin-right:56px;vertical-align:4px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+section{padding:130px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:64px}
+.head p{max-width:420px;color:#aaa497}
+.head h2{margin-top:18px}
+@media(max-width:800px){section{padding:90px 0}.head{flex-direction:column;align-items:start}.wrap{padding:0 22px}}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.svc article{padding:40px 30px 44px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:.3s}
+.svc article:first-child{border-left:1px solid var(--line)}
+.svc article:hover{background:var(--deep2)}
+.svc .n{font:400 13px/1 var(--sans);letter-spacing:.2em;color:var(--gold)}
+.svc h3{font-size:30px;margin:46px 0 16px}
+.svc p{font-size:15px;color:#a9a396}
+.svc ul{list-style:none;margin-top:20px;font-size:14px;color:#c9c3b6}
+.svc li{padding:7px 0;border-top:1px solid rgba(214,190,140,.1)}
+@media(max-width:1000px){.svc{grid-template-columns:1fr 1fr}.svc article:nth-child(3){border-left:1px solid var(--line)}}
+@media(max-width:600px){.svc{grid-template-columns:1fr}.svc article{border-left:1px solid var(--line)}}
+
+/* process */
+.process{background:var(--paper);color:#2b2a26}
+.process h2,.process h3{color:#16201c}
+.process h2 em{color:#8a6a2f}
+.process .eyebrow{color:#8a6a2f}
+.process .head p{color:#5e5a52}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.step figure{aspect-ratio:3/4;overflow:hidden;background:#ddd5c6}
+.step img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.step:hover img{transform:scale(1.04)}
+.step .n{font:italic 400 46px/1 var(--serif);color:#b08d4c;margin:24px 0 6px}
+.step h3{font-size:26px;margin-bottom:8px}
+.step p{font-size:15px;color:#5e5a52}
+@media(max-width:1000px){.steps{grid-template-columns:1fr 1fr;gap:34px 18px}}
+
+/* gallery */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px}
+.tabs button{background:none;border:1px solid var(--line);color:#bdb6a6;padding:12px 20px;font:400 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.tabs button.on,.tabs button:hover{border-color:var(--gold);color:var(--ink);background:var(--gold)}
+.tabs button small{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;font-size:14px;margin-left:6px;opacity:.7}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;grid-auto-flow:dense}
+.card{position:relative;cursor:zoom-in;overflow:hidden;background:var(--deep2);aspect-ratio:1}
+.card.tall{grid-row:span 2;aspect-ratio:auto}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .9s,filter .4s}
+.card:hover img{transform:scale(1.05)}
+.card figcaption{position:absolute;inset:auto 0 0;padding:44px 18px 16px;background:linear-gradient(0deg,rgba(8,14,12,.88),transparent);opacity:0;transform:translateY(8px);transition:.35s}
+.card:hover figcaption{opacity:1;transform:none}
+.card figcaption b{display:block;font:400 21px/1.15 var(--serif);color:#f3ecdd}
+.card figcaption span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.card.hide{display:none}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.grid{grid-template-columns:1fr 1fr;gap:8px}.card figcaption{opacity:1;transform:none;padding:30px 10px 10px}.card figcaption b{font-size:16px}.card figcaption span{font-size:10px}}
+.more{margin-top:40px;text-align:center}
+
+.lb{position:fixed;inset:0;z-index:100;background:rgba(5,9,8,.95);display:none;align-items:center;justify-content:center;flex-direction:column;padding:30px}
+.lb.on{display:flex}
+.lb img{max-height:78vh;max-width:92vw}
+.lb p{margin-top:18px;font:italic 400 24px/1.2 var(--serif);color:#efe7d6;text-align:center}
+.lb p span{display:block;font:400 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-top:10px;font-style:normal}
+.lb .x{position:absolute;top:22px;right:26px;background:none;border:0;color:#fff;font-size:34px;cursor:pointer;line-height:1}
+.lb .nv{position:absolute;top:50%;background:none;border:0;color:var(--gold2);font-size:46px;cursor:pointer;padding:20px;font-family:var(--serif)}
+.lb .pv{left:8px}.lb .nx{right:8px}
+.lb .lbcta{margin-top:22px}
+
+/* craft band */
+.craft{display:grid;grid-template-columns:1fr 1fr;min-height:620px;background:var(--deep)}
+.craft .img{position:relative}
+.craft .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.2) contrast(1.05)}
+.craft .txt{padding:110px 9%;display:flex;flex-direction:column;justify-content:center}
+.craft blockquote{font:italic 400 clamp(30px,3.4vw,46px)/1.15 var(--serif);color:#f3ecdd;margin:26px 0 30px}
+.craft p{color:#aaa497;max-width:470px}
+.craft .list{display:grid;grid-template-columns:1fr 1fr;gap:18px 30px;margin-top:40px;font-size:14px;max-width:470px}
+.craft .list div{border-top:1px solid var(--line);padding-top:12px}
+.craft .list b{display:block;font:400 13px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);margin-bottom:6px}
+@media(max-width:900px){.craft{grid-template-columns:1fr}.craft .img{height:56vh}.craft .txt{padding:70px 22px}}
+
+/* order builder */
+.order{background:radial-gradient(90% 120% at 0% 0%,#14302a 0%,var(--deep) 50%,var(--ink) 100%)}
+.ob{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:start}
+.field{margin-bottom:34px}
+.field>label{display:block;font:400 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{padding:12px 18px;border:1px solid var(--line);cursor:pointer;font-size:15px;color:#cfc9bc;transition:.2s}
+.chips label:hover{border-color:rgba(214,190,140,.5)}
+.chips input:checked+label{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.chips input:focus-visible+label{outline:2px solid var(--gold2);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.in{width:100%;background:rgba(255,255,255,.03);border:1px solid var(--line);color:#efe8da;padding:15px 16px;font:300 16px/1.4 var(--sans);outline:none;transition:.2s}
+.in:focus{border-color:var(--gold)}
+textarea.in{min-height:110px;resize:vertical}
+.in::placeholder{color:#6f726b}
+select.in option{background:var(--deep)}
+.sum{position:sticky;top:110px;border:1px solid var(--line);padding:36px 32px;background:rgba(8,14,12,.55)}
+.sum h3{font-size:32px;margin:14px 0 22px}
+.sum dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:15px;margin-bottom:28px}
+.sum dt{color:var(--stone);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding-top:3px}
+.sum dd{color:#ece4d3}
+.sum .btn{width:100%;justify-content:center}
+.sum .note{font-size:13px;color:#8d8a80;margin-top:16px}
+@media(max-width:900px){.ob{grid-template-columns:1fr}.sum{position:static}.row2{grid-template-columns:1fr}}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev{border:1px solid var(--line);padding:34px 30px;display:flex;flex-direction:column}
+.rev .stars{color:var(--gold);letter-spacing:4px;font-size:13px}
+.rev q{font:italic 400 22px/1.35 var(--serif);color:#ebe3d2;margin:18px 0 26px;flex:1;quotes:"«" "»"}
+.rev b{font-weight:400;font-size:14px;letter-spacing:.06em}
+.rev span{display:block;font-size:12px;color:var(--stone);letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+.score{display:flex;align-items:center;gap:20px}
+.score b{font:400 74px/1 var(--serif);color:var(--gold2)}
+.score span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--stone)}
+@media(max-width:900px){.revs{grid-template-columns:1fr}}
+
+/* contacts */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:0;border:1px solid var(--line)}
+.contact .info{padding:54px 48px}
+.contact .info h2{font-size:46px;margin:16px 0 36px}
+.contact dl div{padding:18px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:130px 1fr;gap:14px}
+.contact dt{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);padding-top:4px}
+.contact dd{color:#e8e0cf}
+.contact dd a:hover{color:var(--gold2)}
+.contact dd small{display:block;color:var(--stone);font-size:14px}
+.contact .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+#map{min-height:480px;filter:grayscale(.85) contrast(.95) brightness(.9)}
+.leaflet-div-icon{background:none;border:0}
+.pin{width:46px;height:46px;border-radius:50%;background:var(--ink);border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold2);font:15px/1 var(--mark);box-shadow:0 6px 22px rgba(0,0,0,.4)}
+@media(max-width:900px){.contact{grid-template-columns:1fr}.contact .info{padding:40px 24px}.contact dl div{grid-template-columns:1fr;gap:4px}#map{min-height:340px}}
+
+footer{padding:60px 0 46px;border-top:1px solid var(--line);margin-top:130px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;font-size:13px;color:var(--stone)}
+footer a:hover{color:var(--gold2)}
+
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:.2s}
+.wa-float:hover{transform:scale(1.06);background:var(--gold2)}
+.wa-float svg{width:28px;height:28px;color:var(--ink)}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.rv.in-v{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.ticker div{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></symbol></svg>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#" class="mark" aria-label="ADAYEV art jewelry">ΛDΛYEV<small>art jewelry</small></a>
+    <nav>
+      <a href="#services">Услуги</a>
+      <a href="#works">Работы</a>
+      <a href="#process">Как мы работаем</a>
+      <a href="#order">Заказ</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="btn ghost" href="https://wa.me/77769995828?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20ADAYEV." target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>WhatsApp</span></a>
+  </div>
+</header>
+
+<section class="hero" style="padding:0">
+  <div class="copy">
+    <div class="eyebrow">Зергерлік шеберхана · Алматы</div>
+    <h1>Украшения,<br>которых нет<br><em>ни у кого</em></h1>
+    <p class="lead">Ювелирная мастерская ADAYEV. Делаем кольца, серьги, подвески и браслеты на заказ из золота и серебра, с натуральными камнями и казахским орнаментом. От эскиза до готового изделия в одних руках.</p>
+    <div class="ctas">
+      <a class="btn solid" href="#order">Обсудить своё украшение</a>
+      <a class="btn ghost" href="#works">Смотреть работы</a>
+    </div>
+    <div class="facts">
+      <div><b>5.0</b><span>рейтинг 2ГИС</span></div>
+      <div><b>2017</b><span>работаем с</span></div>
+      <div><b>213</b><span>работ в Instagram</span></div>
+    </div>
+  </div>
+  <div class="pic">
+    <img src="img/signet-render.jpg" alt="3D-визуализация перстня с кабошоном, ADAYEV art jewelry">
+    <div class="cap">Перстень с кабошоном<small>3D-модель перед отливкой</small></div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div>
+  <span>Золото 585 и 750</span><span>Серебро 925</span><span>Натуральные камни</span><span>Казахский орнамент</span><span>Эскиз и 3D-модель</span><span>Ремонт и чистка</span><span>Изменение размера</span><span>Ручная работа</span>
+  <span>Золото 585 и 750</span><span>Серебро 925</span><span>Натуральные камни</span><span>Казахский орнамент</span><span>Эскиз и 3D-модель</span><span>Ремонт и чистка</span><span>Изменение размера</span><span>Ручная работа</span>
+</div></div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="eyebrow">Услуги</div><h2>Что мы <em>делаем</em></h2></div>
+      <p>Работаем по предварительной записи. Напишите в WhatsApp, пришлите фото или идею, и мастер подскажет по металлу, камню, срокам и стоимости.</p>
+    </div>
+    <div class="svc rv">
+      <article><div class="n">01</div><h3>На заказ</h3><p>Украшение по вашей идее, фото или эскизу. Подбираем металл и камень под бюджет.</p><ul><li>Кольца и перстни</li><li>Серьги</li><li>Подвески и колье</li><li>Браслеты</li></ul></article>
+      <article><div class="n">02</div><h3>Казахский стиль</h3><p>Изделия с национальным орнаментом: подарок на қыз ұзату, той или юбилей.</p><ul><li>Сырға с ою-өрнек</li><li>Бесбілезік</li><li>Білезік</li><li>Мужские перстни</li></ul></article>
+      <article><div class="n">03</div><h3>Камни</h3><p>Работаем с натуральными камнями: оправа под ваш камень или подбор нового.</p><ul><li>Аметист, топаз, цитрин</li><li>Опал, гранат, сердолик</li><li>Аквамарин, турмалин</li><li>Закрепка и замена</li></ul></article>
+      <article><div class="n">04</div><h3>Ремонт</h3><p>Вернём любимому украшению вид как из магазина. Многое делаем в день обращения.</p><ul><li>Чистка и полировка</li><li>Изменение размера</li><li>Пайка цепочек</li><li>Вставка камня</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="eyebrow">Как мы работаем</div><h2>От идеи<br>до <em>изделия</em></h2></div>
+      <p>Вы видите украшение до того, как оно будет отлито: сначала эскиз, потом 3D-модель. Правки вносим на каждом этапе.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><figure><img src="img/sketch.jpg" alt="Карандашный эскиз подвески" loading="lazy"></figure><div class="n">01</div><h3>Эскиз</h3><p>Обсуждаем идею, размеры, металл и камень. Рисуем эскиз.</p></div>
+      <div class="step rv"><figure><img src="img/3d-model.jpg" alt="3D-модель кольца на экране" loading="lazy"></figure><div class="n">02</div><h3>3D-модель</h3><p>Делаем точную модель и показываем, как изделие будет выглядеть.</p></div>
+      <div class="step rv"><figure><img src="img/signet-texture.jpg" alt="Перстень в работе в мастерской" loading="lazy"></figure><div class="n">03</div><h3>Ручная работа</h3><p>Отливка, опиловка, закрепка камней, текстура и гравировка.</p></div>
+      <div class="step rv"><figure><img src="img/opal-ring.jpg" alt="Готовое кольцо с опалом" loading="lazy"></figure><div class="n">04</div><h3>Готово</h3><p>Полировка, финальная примерка, и украшение готово.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="works">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="eyebrow">Портфолио</div><h2>Наши <em>работы</em></h2></div>
+      <p>Все изделия сделаны в мастерской ADAYEV. Понравилась работа? Нажмите на фото и закажите похожую.</p>
+    </div>
+    <div class="tabs rv" role="tablist">
+      <button class="on" data-f="all">Все</button>
+      <button data-f="ring">Кольца <small>Жүзік</small></button>
+      <button data-f="ear">Серьги <small>Сырға</small></button>
+      <button data-f="pend">Подвески <small>Алқа</small></button>
+      <button data-f="brace">Браслеты <small>Білезік</small></button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="more"><a class="btn ghost" href="https://www.instagram.com/adayev.art/" target="_blank" rel="noopener">Больше работ в Instagram</a></div>
+  </div>
+</section>
+
+<div class="craft">
+  <div class="img"><img src="img/workshop.jpg" alt="Рабочее место ювелира с микроскопом" loading="lazy"></div>
+  <div class="txt rv">
+    <div class="eyebrow">Мастерская</div>
+    <blockquote>«Каждое украшение делается вручную, от первого штриха до последней полировки».</blockquote>
+    <p>Мастерская находится в центре Алматы, на проспекте Назарбаева. Приходите на примерку и консультацию: покажем материалы и камни, обсудим идею вживую.</p>
+    <div class="list">
+      <div><b>Индивидуально</b>каждое изделие в одном экземпляре</div>
+      <div><b>Прозрачно</b>цена обсуждается до начала работы</div>
+      <div><b>Под бюджет</b>серебро, золото 585 или 750</div>
+      <div><b>Оплата</b>наличные, перевод, QR</div>
+    </div>
+  </div>
+</div>
+
+<section class="order" id="order">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="eyebrow">Заказ</div><h2>Опишите <em>украшение</em></h2></div>
+      <p>Заполните несколько полей, и заявка уйдёт мастеру в WhatsApp. Фото-референс можно приложить уже в чате.</p>
+    </div>
+    <div class="ob">
+      <form id="f" onsubmit="return false">
+        <div class="field"><label>Что нужно</label><div class="chips" data-k="type">
+          <input type="radio" name="type" id="t1" value="Кольцо" checked><label for="t1">Кольцо</label>
+          <input type="radio" name="type" id="t2" value="Серьги"><label for="t2">Серьги</label>
+          <input type="radio" name="type" id="t3" value="Подвеска / колье"><label for="t3">Подвеска</label>
+          <input type="radio" name="type" id="t4" value="Браслет / білезік"><label for="t4">Браслет</label>
+          <input type="radio" name="type" id="t5" value="Обручальные кольца"><label for="t5">Обручальные</label>
+          <input type="radio" name="type" id="t6" value="Ремонт / чистка"><label for="t6">Ремонт</label>
+        </div></div>
+        <div class="field"><label>Металл</label><div class="chips">
+          <input type="radio" name="metal" id="m1" value="Жёлтое золото"><label for="m1">Жёлтое золото</label>
+          <input type="radio" name="metal" id="m2" value="Белое золото"><label for="m2">Белое золото</label>
+          <input type="radio" name="metal" id="m3" value="Красное золото"><label for="m3">Красное золото</label>
+          <input type="radio" name="metal" id="m4" value="Серебро 925"><label for="m4">Серебро</label>
+          <input type="radio" name="metal" id="m5" value="Посоветуйте" checked><label for="m5">Посоветуйте</label>
+        </div></div>
+        <div class="field"><label>Камень</label><div class="chips">
+          <input type="radio" name="stone" id="s1" value="Без камня"><label for="s1">Без камня</label>
+          <input type="radio" name="stone" id="s2" value="Натуральный камень"><label for="s2">Натуральный камень</label>
+          <input type="radio" name="stone" id="s3" value="Бриллианты"><label for="s3">Бриллианты</label>
+          <input type="radio" name="stone" id="s4" value="Свой камень"><label for="s4">Есть свой</label>
+          <input type="radio" name="stone" id="s5" value="Не решил(а)" checked><label for="s5">Не решил(а)</label>
+        </div></div>
+        <div class="field"><label>Стиль</label><div class="chips">
+          <input type="radio" name="style" id="y1" value="Классика"><label for="y1">Классика</label>
+          <input type="radio" name="style" id="y2" value="Казахский орнамент"><label for="y2">Казахский орнамент</label>
+          <input type="radio" name="style" id="y3" value="Минимализм"><label for="y3">Минимализм</label>
+          <input type="radio" name="style" id="y4" value="Массивный перстень"><label for="y4">Массивный перстень</label>
+          <input type="radio" name="style" id="y5" value="По моему фото" checked><label for="y5">По фото</label>
+        </div></div>
+        <div class="row2">
+          <div class="field"><label for="budget">Бюджет</label>
+            <select class="in" id="budget"><option>Пока не знаю</option><option>до 100 000 ₸</option><option>100–250 000 ₸</option><option>250–500 000 ₸</option><option>от 500 000 ₸</option></select></div>
+          <div class="field"><label for="date">Нужно к дате</label><input class="in" id="date" type="date"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="name">Имя</label><input class="in" id="name" placeholder="Как к вам обращаться"></div>
+          <div class="field"><label for="size">Размер (если знаете)</label><input class="in" id="size" placeholder="Например, 17,5"></div>
+        </div>
+        <div class="field"><label for="msg">Идея</label><textarea class="in" id="msg" placeholder="Например: перстень для папы на юбилей, с орнаментом и тёмным камнем"></textarea></div>
+      </form>
+      <aside class="sum rv">
+        <div class="eyebrow">Ваша заявка</div>
+        <h3 id="sumT">Кольцо</h3>
+        <dl id="sumL"></dl>
+        <a class="btn solid" id="send" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Отправить в WhatsApp</a>
+        <p class="note">Мастер ответит в рабочее время, 09:00–19:00, и сориентирует по срокам и стоимости.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="eyebrow">Отзывы в 2ГИС</div><h2>Нам <em>доверяют</em></h2></div>
+      <div class="score"><b>5.0</b><span>11 оценок<br>в 2ГИС</span></div>
+    </div>
+    <div class="revs">
+      <div class="rev rv"><div class="stars">★★★★★</div><q>Мастер Темірлан качественно выполняет и строит индивидуальный подход к каждому. Ассортимент услуг широкий, мастер профессионал.</q><b>Еркежан Кастаева</b><span>2ГИС · март 2023</span></div>
+      <div class="rev rv"><div class="stars">★★★★★</div><q>Очень аккуратная и красивая работа! Почистили, положили камень. Мастера профессионалы своего дела!</q><b>Ақерке Бектұрған</b><span>2ГИС · март 2023</span></div>
+      <div class="rev rv"><div class="stars">★★★★★</div><q>Отлично почистили серебро, серьги были грязно-серые, а сейчас выглядят как новые! И всего за 40 минут.</q><b>Misha Kim</b><span>2ГИС · март 2023</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacts" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="contact rv">
+      <div class="info">
+        <div class="eyebrow">Контакты</div>
+        <h2>Приходите<br><em>в мастерскую</em></h2>
+        <dl>
+          <div><dt>Адрес</dt><dd>Алматы, проспект Назарбаева, 103<small>4 этаж, офис 426</small></dd></div>
+          <div><dt>Часы</dt><dd>09:00–19:00, обед 13:00–13:30<small>по предварительной записи</small></dd></div>
+          <div><dt>Телефон</dt><dd><a href="tel:+77769995828">+7 776 999 58 28</a></dd></div>
+          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/adayev.art/" target="_blank" rel="noopener">@adayev.art</a></dd></div>
+        </dl>
+        <div class="ctas">
+          <a class="btn solid" href="https://wa.me/77769995828" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Записаться</a>
+          <a class="btn ghost" href="https://2gis.kz/almaty/firm/70000001067889143" target="_blank" rel="noopener">Маршрут в 2ГИС</a>
+        </div>
+      </div>
+      <div id="map" aria-label="Карта: пр. Назарбаева, 103"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="mark" style="font-size:18px">ΛDΛYEV<small>art jewelry</small></span>
+    <span>Ювелирная мастерская · Алматы · © 2026</span>
+    <span><a href="https://www.instagram.com/adayev.art/" target="_blank" rel="noopener">Instagram</a> · <a href="https://wa.me/77769995828" target="_blank" rel="noopener">WhatsApp</a></span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/77769995828" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <button class="x" aria-label="Закрыть">×</button>
+  <button class="nv pv" aria-label="Назад">‹</button>
+  <img id="lbImg" alt="">
+  <p id="lbCap"></p>
+  <a class="btn solid lbcta" id="lbBtn" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Хочу похожее</a>
+  <button class="nv nx" aria-label="Вперёд">›</button>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const WA='77769995828';
+const works=[
+ ['lion-ring','Перстень «Лев»','Серебро','ring',1],
+ ['ornament-earrings','Серьги с орнаментом и синими камнями','Золото · 3D-визуализация','ear',0],
+ ['besbilezik','Бесбілезік с сердоликом','Серебро','brace',0],
+ ['amethyst-ring','Кольцо с аметистом','Жёлтое золото','ring',0],
+ ['green-pendant','Подвеска с зелёным камнем','Жёлтое золото','pend',1],
+ ['cluster-ring','Кольцо с россыпью камней','Топаз, гранат, турмалин','ring',0],
+ ['opal-ring','Кольцо с опалом','Жёлтое золото','ring',0],
+ ['ornament-silver-earring','Серьги с ою-өрнек','Серебро, аметист, гранат','ear',1],
+ ['aquamarine-ring','Кольцо с аквамарином','Жёлтое золото','ring',0],
+ ['swirl-pendant','Подвеска «Вихрь»','Золото, фианиты','pend',0],
+ ['blue-earrings','Серьги с голубым топазом','Золото 585','ear',0],
+ ['granulation-ring','Кольцо с зернью','Серебро','ring',0],
+ ['amber-set','Гарнитур с цитрином','Жёлтое золото','ear',0],
+ ['topaz-pendant','Подвеска с топазом','Белое золото 750','pend',1],
+ ['claw-bracelet','Браслет с когтями и цитрином','Серебро','brace',0],
+ ['citrine-ring','Кольцо с цитрином','Золото','ring',0],
+ ['rose-quartz','Подвеска с розовым кварцем','Жёлтое золото','pend',0],
+ ['gold-band','Кольцо с фактурой','Красное золото','ring',0],
+ ['sapphire-ring','Кольцо с синим камнем','Серебро','ring',0],
+ ['blue-topaz-ring','Кольцо с голубым топазом','В работе','ring',0],
+];
+const g=document.getElementById('grid');
+works.forEach((w,i)=>{const f=document.createElement('figure');f.className='card'+(w[4]?' tall':'');f.dataset.c=w[3];f.dataset.i=i;
+ f.innerHTML=`<img src="img/${w[0]}.jpg" alt="${w[1]}" loading="lazy"><figcaption><b>${w[1]}</b><span>${w[2]}</span></figcaption>`;g.appendChild(f)});
+let cur=0,vis=works.map((_,i)=>i);
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const f=b.dataset.f;
+ vis=[];g.querySelectorAll('.card').forEach(c=>{const s=f==='all'||c.dataset.c===f;c.classList.toggle('hide',!s);if(s)vis.push(+c.dataset.i)})});
+const lb=document.getElementById('lb');
+function openLb(i){cur=i;const w=works[i];lbImg.src='img/'+w[0]+'.jpg';lbImg.alt=w[1];lbCap.innerHTML=w[1]+'<span>'+w[2]+'</span>';
+ lbBtn.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Здравствуйте! Увидел(а) на сайте работу «'+w[1]+'». Хочу заказать похожее украшение.');lb.classList.add('on')}
+g.onclick=e=>{const c=e.target.closest('.card');if(c)openLb(+c.dataset.i)};
+function step(d){const k=vis.indexOf(cur);openLb(vis[(k+d+vis.length)%vis.length])}
+lb.querySelector('.x').onclick=()=>lb.classList.remove('on');
+lb.querySelector('.pv').onclick=()=>step(-1);lb.querySelector('.nx').onclick=()=>step(1);
+lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+
+// order builder
+const form=document.getElementById('f');
+const val=n=>(form.querySelector(`input[name=${n}]:checked`)||{}).value;
+function upd(){const d=document.getElementById('date').value;
+ const rows=[['Металл',val('metal')],['Камень',val('stone')],['Стиль',val('style')],['Бюджет',budget.value],['Размер',size.value.trim()],['К дате',d?new Date(d).toLocaleDateString('ru-RU',{day:'numeric',month:'long'}):'']].filter(r=>r[1]);
+ sumT.textContent=val('type');
+ sumL.innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
+ let t='Здравствуйте! Хочу заказать украшение в ADAYEV.\n\n• '+val('type')+'\n'+rows.map(r=>'• '+r[0]+': '+r[1]).join('\n');
+ if(msg.value.trim())t+='\n\nИдея: '+msg.value.trim();
+ if(document.getElementById('name').value.trim())t+='\n\nМеня зовут '+document.getElementById('name').value.trim()+'.';
+ send.href='https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+form.addEventListener('input',upd);form.addEventListener('change',upd);upd();
+document.getElementById('date').min=new Date().toISOString().slice(0,10);
+
+// header
+const hd=document.getElementById('top');addEventListener('scroll',()=>hd.classList.toggle('solid',scrollY>40),{passive:true});
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-v');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// map (pin from 2GIS)
+const P=[43.257805,76.945763];
+const map=L.map('map',{scrollWheelZoom:false,zoomControl:true}).setView(P,16);
+L.tileLayer('https://tile{s}.maps.2gis.com/tiles?x={x}&y={y}&z={z}&v=1',{subdomains:'0123',attribution:'&copy; 2ГИС',maxZoom:18}).addTo(map);
+L.marker(P,{icon:L.divIcon({html:'<div class="pin">Λ</div>',iconSize:[46,46],iconAnchor:[23,23]})}).addTo(map).bindPopup('<b>ADAYEV</b><br>пр. Назарбаева, 103, офис 426');
+</script>
+</body>
+</html>
