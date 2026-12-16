@@ -51,8 +51,9 @@ nav .btn:hover{color:var(--paper)}
 @media(max-width:860px){nav a:not(.btn){display:none}}
 
 /* hero */
-.hero{display:grid;grid-template-columns:1fr 1fr;min-height:min(calc(100vh - 68px),860px)}
-.hero-txt{display:flex;flex-direction:column;justify-content:center;padding:64px 64px 64px max(24px,calc((100vw - var(--wrap))/2 + 24px))}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:min(calc(100vh - 68px),860px);max-width:1680px;margin:0 auto}
+@media(min-width:1681px){.hero{margin-top:32px;min-height:min(calc(100vh - 132px),820px)}}
+.hero-txt{display:flex;flex-direction:column;justify-content:center;padding:64px 64px 64px max(24px,calc((min(100vw,1680px) - var(--wrap))/2 + 24px))}
 .hero h1{font-size:clamp(44px,5.4vw,80px);margin:24px 0}
 .hero h1 em{color:var(--accent)}
 .hero p{font-size:18px;color:var(--ink-2);max-width:430px;margin-bottom:40px}
