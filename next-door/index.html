@@ -48,12 +48,13 @@ em{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing
 .logo small{display:block;font:400 9px/1.6 var(--sans);letter-spacing:.06em;margin-top:2px;text-align:left}
 
 /* header */
-header{position:sticky;top:0;z-index:30;background:rgba(245,242,237,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:30;background:rgba(28,26,24,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08);color:var(--paper)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
 nav{display:flex;gap:34px;align-items:center}
-nav a{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);transition:color .15s}
-nav a:hover{color:var(--ink)}
-nav .btn{padding:13px 18px;font-size:12px;color:var(--paper)}
+nav a{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#b9afa4;transition:color .15s}
+nav a:hover{color:#fff}
+nav .btn{padding:13px 18px;font-size:12px;background:var(--paper);color:var(--ink);border-color:var(--paper)}
+nav .btn:hover{background:var(--wine);border-color:var(--wine);color:#fff}
 .cart-btn{position:relative;display:flex;align-items:center;gap:8px;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
 .cart-btn span{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--wine);color:#fff;font-size:12px;letter-spacing:0}
 .cart-btn span:empty{display:none}
