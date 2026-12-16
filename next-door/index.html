@@ -491,7 +491,7 @@ render('Кофе');
 // map: both cafés (coords from 2GIS)
 const SP=[{n:'Next Door · Novella',ll:[43.247248,76.911931]},{n:'Next Door · Globus',ll:[43.240533,76.90614]}];
 const map=L.map('map',{scrollWheelZoom:false,zoomControl:true}).setView([43.2439,76.909],15);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap, &copy; CARTO',maxZoom:19}).addTo(map);
+L.tileLayer('https://tile{s}.maps.2gis.com/tiles?x={x}&y={y}&z={z}&v=1',{subdomains:'0123',attribution:'&copy; 2ГИС',maxZoom:18}).addTo(map);
 const mk=SP.map((p,i)=>L.marker(p.ll,{icon:L.divIcon({className:'',html:`<span class="pin${i?'':' on'}">${p.n}</span>`,iconSize:[0,0]})}).addTo(map).on('click',()=>pick(i)));
 map.fitBounds(L.latLngBounds(SP.map(p=>p.ll)).pad(.35));
 function pick(i){document.querySelectorAll('.spot').forEach(x=>x.setAttribute('aria-pressed',x.dataset.i==i));mk.forEach((m,j)=>m.getElement().querySelector('.pin').classList.toggle('on',j==i));map.flyTo(SP[i].ll,16,{duration:.8})}
