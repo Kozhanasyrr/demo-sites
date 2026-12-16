@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next Door coffee&amp;bakery — кофейня по соседству в Алматы</title>
+<meta name="description" content="Кофе, завтраки, своя выпечка, десерты и обеды. Две кофейни в Алматы: ЖК Novella (Байзакова, 225) и БЦ Globus (Абая, 109в). Предзаказ навынос в WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* Palette: warm paper (60) · coffee-black ink (30) · one deep wine accent from the storefront (10) */
+:root{
+  --bg:#f5f2ed; --paper:#fbfaf7; --stone:#e9e4dc; --line:#ddd6cb;
+  --ink:#1c1a18; --ink-2:#5f5952; --ink-3:#9a9188;
+  --wine:#6d2b2b;
+  --sans:'Jost',system-ui,sans-serif; --serif:'Cormorant Garamond',Georgia,serif;
+  --wrap:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.6 var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.eyebrow{font:500 12px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--ink-3)}
+h1,h2,h3{font-weight:300;text-transform:uppercase;letter-spacing:.06em;line-height:1.05}
+h2{font-size:clamp(34px,4.6vw,58px)}
+em{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;font-weight:400}
+.sec{padding:120px 0}
+@media(max-width:760px){.sec{padding:76px 0}}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:52px;flex-wrap:wrap}
+.sec-head p{max-width:420px;color:var(--ink-2)}
+.sec-head .eyebrow{margin-bottom:18px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:500 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:19px 30px;border:1px solid var(--ink);transition:background .2s,color .2s,border-color .2s}
+.btn-dark{background:var(--ink);color:var(--paper)}
+.btn-dark:hover{background:var(--wine);border-color:var(--wine)}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+.btn svg{width:18px;height:18px}
+
+/* logo: the bracket frame from their sign */
+.logo{position:relative;display:inline-block;padding:7px 12px 6px 11px;line-height:.92}
+.logo::before{content:"";position:absolute;left:0;top:0;width:calc(100% - 6px);height:calc(100% - 8px);border-left:1.5px solid currentColor;border-top:1.5px solid currentColor}
+.logo::after{content:"";position:absolute;right:0;bottom:6px;width:34%;height:1.5px;background:currentColor}
+.logo b{display:block;font:400 19px/1 var(--sans);letter-spacing:.14em}
+.logo small{display:block;font:400 9px/1.6 var(--sans);letter-spacing:.06em;margin-top:2px;text-align:left}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(245,242,237,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+nav{display:flex;gap:34px;align-items:center}
+nav a{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);transition:color .15s}
+nav a:hover{color:var(--ink)}
+nav .btn{padding:13px 18px;font-size:12px;color:var(--paper)}
+.cart-btn{position:relative;display:flex;align-items:center;gap:8px;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.cart-btn span{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--wine);color:#fff;font-size:12px;letter-spacing:0}
+.cart-btn span:empty{display:none}
+@media(max-width:900px){nav a:not(.btn){display:none}}
+
+/* hero */
+.hero{max-width:1680px;margin:0 auto;display:grid;grid-template-columns:1.02fr 1fr;gap:0;min-height:min(calc(100vh - 76px),860px)}
+.hero-txt{display:flex;flex-direction:column;justify-content:center;padding:72px 64px 72px max(28px,calc((min(100vw,1680px) - var(--wrap))/2 + 28px))}
+.hero h1{font-size:clamp(40px,5.2vw,78px);margin:26px 0 26px}
+.hero h1 em{display:block;font-size:1.08em;color:var(--wine);margin-top:6px}
+.hero p{max-width:470px;color:var(--ink-2);font-size:19px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}
+.hero .facts{display:flex;gap:44px;margin-top:56px;padding-top:28px;border-top:1px solid var(--line);flex-wrap:wrap}
+.facts b{display:block;font:300 34px/1 var(--sans);letter-spacing:.02em}
+.facts span{font-size:13px;color:var(--ink-3);letter-spacing:.06em}
+.hero-img{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:10px;padding:10px 10px 10px 0}
+.hero-img figure{overflow:hidden;background:var(--stone)}
+.hero-img figure:first-child{grid-row:span 2}
+.hero-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.hero-img figure:hover img{transform:scale(1.04)}
+@media(max-width:960px){.hero{grid-template-columns:1fr}.hero-txt{padding:56px 28px}.hero-img{padding:0 10px 10px;height:110vw;max-height:720px}}
+
+/* ticker */
+.ticker{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);overflow:hidden;background:var(--ink);color:var(--paper)}
+.ticker div{display:flex;gap:56px;white-space:nowrap;padding:20px 0;animation:tick 38s linear infinite;width:max-content}
+.ticker span{font-size:15px;letter-spacing:.22em;text-transform:uppercase}
+.ticker i{font-style:normal;color:#b98b7d}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}}
+
+/* menu */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:40px;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tab{white-space:nowrap;padding:14px 14px!important}.hero .facts{gap:28px}.facts b{font-size:28px}}
+.tab{padding:16px 22px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 22px}
+@media(max-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr);gap:22px 12px}}
+.item{display:flex;flex-direction:column}
+.item .ph{aspect-ratio:4/5;overflow:hidden;background:var(--stone);margin-bottom:16px}
+.item .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.item:hover .ph img{transform:scale(1.05)}
+.item h3{font-size:16px;letter-spacing:.1em;font-weight:400}
+.item p{font-size:14px;color:var(--ink-2);margin:6px 0 14px;flex:1;line-height:1.5}
+.item .tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--wine);margin-bottom:8px}
+.add{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);height:44px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;transition:border-color .15s}
+.add:hover{border-color:var(--ink)}
+.add>button{flex:1;height:100%}
+.add .q{display:none;align-items:center;width:100%;height:100%}
+.add.on{border-color:var(--ink)}
+.add.on>button.go{display:none}
+.add.on .q{display:flex}
+.add .q button{width:44px;height:100%;font-size:18px}
+.add .q button:hover{background:var(--stone)}
+.add .q span{flex:1;text-align:center;font-size:15px;letter-spacing:0}
+.note{margin-top:36px;font-size:14px;color:var(--ink-3)}
+
+/* bakery band */
+.band{display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:var(--paper);max-width:1680px;margin:0 auto}
+.band .pic{min-height:560px;background:url(img/croissants-rack.jpg) center/cover}
+.band .txt{padding:96px 72px;display:flex;flex-direction:column;justify-content:center}
+.band .eyebrow{color:#b9afa4}
+.band h2{margin:22px 0 26px}
+.band h2 em{color:#d1a497}
+.band p{color:#cfc7bd;max-width:460px}
+.band ul{list-style:none;margin-top:36px;display:grid;gap:14px}
+.band li{display:flex;gap:16px;align-items:baseline;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.14);font-size:15px}
+.band li b{font-weight:400;font-size:12px;letter-spacing:.2em;color:#b9afa4;min-width:28px}
+@media(max-width:900px){.band{grid-template-columns:1fr}.band .pic{min-height:360px}.band .txt{padding:64px 28px}}
+
+/* app */
+.app{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.perks{display:grid;gap:0;margin:36px 0 40px;border-top:1px solid var(--line)}
+.perk{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);align-items:center}
+.perk b{font:300 40px/1 var(--sans)}
+.perk span{color:var(--ink-2)}
+.phone{justify-self:center;width:min(360px,80%);aspect-ratio:9/18.5;border-radius:44px;background:var(--ink);padding:12px;box-shadow:0 40px 80px -30px rgba(28,26,24,.45)}
+.phone .scr{height:100%;border-radius:34px;background:var(--paper);display:flex;flex-direction:column;overflow:hidden}
+.scr .top{padding:34px 22px 18px;display:flex;justify-content:space-between;align-items:center}
+.scr .card{margin:6px 16px;background:var(--ink);color:var(--paper);padding:22px;border-radius:16px}
+.scr .card small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#b9afa4}
+.scr .card b{display:block;font:300 44px/1.1 var(--sans);margin:10px 0 4px}
+.scr .card span{font-size:13px;color:#cfc7bd}
+.scr .bar{height:4px;background:rgba(255,255,255,.15);margin-top:16px}
+.scr .bar i{display:block;height:100%;width:64%;background:#d1a497}
+.scr .rows{padding:14px 18px;display:grid;gap:10px}
+.scr .row{display:flex;justify-content:space-between;font-size:13px;padding:12px 0;border-bottom:1px solid var(--line)}
+.scr .row em{font-size:15px;color:var(--wine)}
+.scr .qr{margin:auto 18px 22px;border:1px solid var(--line);padding:14px;display:flex;gap:14px;align-items:center;font-size:12px;color:var(--ink-2)}
+.scr .qr div{width:56px;height:56px;background:
+ conic-gradient(var(--ink) 25%,transparent 0 50%,var(--ink) 0 75%,transparent 0) 0 0/14px 14px;flex:none}
+@media(max-width:900px){.app{grid-template-columns:1fr;gap:56px}}
+
+/* corporate */
+.corp{display:grid;grid-template-columns:.9fr 1.1fr;gap:0;background:var(--paper);border:1px solid var(--line)}
+.corp .pic{background:url(img/corporate.jpg) center 60%/cover;min-height:520px}
+.corp .txt{padding:72px 64px;display:flex;flex-direction:column;justify-content:center}
+.corp h2{margin:20px 0 22px}
+.corp p{color:var(--ink-2);max-width:500px}
+.corp .opts{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 36px}
+.corp .opts span{border:1px solid var(--line);padding:9px 14px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+@media(max-width:900px){.corp{grid-template-columns:1fr}.corp .pic{min-height:340px}.corp .txt{padding:48px 28px}}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.gal a{aspect-ratio:3/4;overflow:hidden;position:relative;background:var(--stone)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s,filter .3s}
+.gal a:hover img{transform:scale(1.05);filter:brightness(.8)}
+@media(max-width:760px){.gal{grid-template-columns:repeat(3,1fr)}}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rev{background:var(--paper);border:1px solid var(--line);padding:36px 32px;display:flex;flex-direction:column}
+.rev .stars{color:var(--wine);letter-spacing:.2em;font-size:14px}
+.rev q{display:block;font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.35;margin:20px 0 26px;flex:1;quotes:none}
+.rev small{font-size:13px;color:var(--ink-3);letter-spacing:.06em}
+@media(max-width:900px){.revs{grid-template-columns:1fr}}
+
+/* spots */
+.spots{display:grid;grid-template-columns:420px 1fr;gap:0;border:1px solid var(--line);background:var(--paper)}
+.spot{padding:34px 34px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .2s;text-align:left;width:100%;display:block}
+.spot:last-of-type{border-bottom:0}
+.spot:hover{background:var(--bg)}
+.spot[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.spot[aria-pressed=true] .meta,.spot[aria-pressed=true] .addr{color:#cfc7bd}
+.spot h3{font-size:22px;letter-spacing:.1em}
+.spot .addr{color:var(--ink-2);margin:8px 0 18px}
+.spot .meta{display:flex;gap:24px;flex-wrap:wrap;font-size:14px;color:var(--ink-2)}
+.spot .meta b{font-weight:500;color:inherit}
+.spot .links{display:flex;gap:18px;margin-top:20px;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.spot .links a{border-bottom:1px solid currentColor;padding-bottom:3px}
+.map{min-height:520px;position:relative;background:var(--stone)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:900px){.spots{grid-template-columns:1fr}.map{min-height:380px}}
+
+/* footer */
+footer{background:var(--ink);color:#cfc7bd;padding:88px 0 40px}
+footer .top{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.14)}
+footer .logo{color:var(--paper)}
+footer h4{font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#8f877e;margin-bottom:18px}
+footer li{list-style:none;margin-bottom:10px;font-size:15px}
+footer a:hover{color:#fff}
+footer .bot{display:flex;justify-content:space-between;gap:20px;padding-top:28px;font-size:13px;color:#8f877e;flex-wrap:wrap}
+@media(max-width:900px){footer .top{grid-template-columns:1fr 1fr}}
+
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(28,26,24,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--paper);z-index:41;transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
+body.open .scrim{opacity:1;pointer-events:auto}
+body.open .drawer{transform:none}
+.drawer .hd{display:flex;justify-content:space-between;align-items:center;padding:26px 28px;border-bottom:1px solid var(--line)}
+.drawer .hd h3{font-size:18px;letter-spacing:.14em}
+.drawer .x{width:40px;height:40px;font-size:24px;line-height:1}
+.drawer .bd{flex:1;overflow:auto;padding:8px 28px 24px}
+.line{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.line img{width:56px;height:56px;object-fit:cover}
+.line b{font-weight:400;font-size:15px}
+.line .st{display:flex;align-items:center;border:1px solid var(--line)}
+.line .st button{width:30px;height:30px}
+.line .st span{min-width:22px;text-align:center;font-size:14px}
+.empty{padding:48px 0;color:var(--ink-3);text-align:center}
+.fld{margin-top:22px}
+.fld label{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+.seg button{padding:13px 10px;font-size:14px;line-height:1.3}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.seg button small{display:block;font-size:11px;opacity:.7}
+.fld input,.fld textarea{width:100%;border:1px solid var(--line);background:var(--bg);padding:13px 14px;font:400 15px var(--sans);color:var(--ink);outline:none}
+.fld input:focus,.fld textarea:focus{border-color:var(--ink)}
+.times{display:flex;gap:8px;flex-wrap:wrap}
+.times button{border:1px solid var(--line);padding:10px 14px;font-size:14px}
+.times button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.drawer .ft{padding:22px 28px 28px;border-top:1px solid var(--line)}
+.drawer .ft .btn{width:100%}
+.drawer .ft p{font-size:13px;color:var(--ink-3);margin-top:12px;text-align:center}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Next Door coffee&amp;bakery"><b>NEXT<br>DOOR</b><small>coffee&amp;bakery</small></a>
+    <nav>
+      <a href="#menu">Меню</a>
+      <a href="#bakery">Выпечка</a>
+      <a href="#app">Бонусы</a>
+      <a href="#spots">Адреса</a>
+      <button class="cart-btn" id="cartBtn" aria-label="Открыть предзаказ">Заказ <span id="cartN"></span></button>
+      <a class="btn btn-dark" href="https://wa.me/77079996789" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-txt">
+    <div class="eyebrow">Кофейня · Алматы · 2 точки</div>
+    <h1>Кофейня<br>по соседству<em>где вас уже ждут</em></h1>
+    <p>Кофе от бариста, которые помнят ваш заказ. Круассаны из своей пекарни каждое утро, завтраки, обеды и десерты, в том числе без глютена.</p>
+    <div class="ctas">
+      <a class="btn btn-dark" href="#menu">Собрать заказ навынос</a>
+      <a class="btn btn-line" href="#spots">Найти кофейню</a>
+    </div>
+    <div class="facts">
+      <div><b>4.8</b><span>рейтинг 2GIS, Globus</span></div>
+      <div><b>800+</b><span>оценок гостей</span></div>
+      <div><b>с 07:45</b><span>открываемся утром</span></div>
+    </div>
+  </div>
+  <div class="hero-img">
+    <figure><img src="img/tulips.jpg" alt="Капучино и белые тюльпаны на столе у окна"></figure>
+    <figure><img src="img/croissant-cup.jpg" alt="Круассан и капучино"></figure>
+    <figure><img src="img/drinks.jpg" alt="Авторские холодные напитки в солнечном свете"></figure>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div>
+  <span>Свежие круассаны <i>✦</i></span><span>Авторская матча <i>✦</i></span><span>Лимонады со льдом <i>✦</i></span><span>Завтраки весь день <i>✦</i></span><span>Десерты без глютена <i>✦</i></span><span>Бизнес-ланчи <i>✦</i></span><span>Летняя терраса <i>✦</i></span>
+  <span>Свежие круассаны <i>✦</i></span><span>Авторская матча <i>✦</i></span><span>Лимонады со льдом <i>✦</i></span><span>Завтраки весь день <i>✦</i></span><span>Десерты без глютена <i>✦</i></span><span>Бизнес-ланчи <i>✦</i></span><span>Летняя терраса <i>✦</i></span>
+</div></div>
+
+<section class="sec" id="menu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow">Меню</div><h2>Закажите заранее,<br><em>заберите без очереди</em></h2></div>
+      <p>Отметьте, что хотите, выберите кофейню и время. Заказ уйдёт бариста в WhatsApp, он подтвердит сумму, и к вашему приходу всё будет готово.</p>
+    </div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Фото из Instagram кофейни. Полное меню и цены — у бариста в WhatsApp.</p>
+  </div>
+</section>
+
+<section class="band" id="bakery">
+  <div class="pic" role="img" aria-label="Стеллаж со свежими круассанами в пекарне"></div>
+  <div class="txt reveal">
+    <div class="eyebrow">Своя пекарня</div>
+    <h2>Выпечка,<br><em>которую чувствуешь через экран</em></h2>
+    <p>Наши пекари раскатывают тесто вручную и выпекают каждое утро. Поэтому круассан хрустит, а в кофейне пахнет маслом и ванилью ещё до открытия.</p>
+    <ul>
+      <li><b>01</b>Круассаны классические и с начинками</li>
+      <li><b>02</b>Киши, тарталетки, медовик, шоколадный торт</li>
+      <li><b>03</b>Безглютеновые пончики с ягодой внутри</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="app">
+  <div class="wrap app">
+    <div class="reveal">
+      <div class="eyebrow">Приложение Next Door</div>
+      <h2 style="margin-top:18px">Каждый кофе<br><em>приближает следующий</em></h2>
+      <div class="perks">
+        <div class="perk"><b>+10%</b><span>бонусами с каждой покупки</span></div>
+        <div class="perk"><b>50%</b><span>счёта можно оплатить накопленными бонусами</span></div>
+        <div class="perk"><b>+бонус</b><span>за друга, который сделает первую покупку по вашей ссылке</span></div>
+      </div>
+      <a class="btn btn-dark" href="https://apps.apple.com/kz/search?term=next%20door%20coffee" target="_blank" rel="noopener">Скачать в App Store</a>
+    </div>
+    <div class="phone reveal" aria-hidden="true"><div class="scr">
+      <div class="top"><span class="logo" style="transform:scale(.8);transform-origin:left"><b>NEXT<br>DOOR</b><small>coffee&amp;bakery</small></span><span style="font-size:13px;color:var(--ink-3)">Айгерим</span></div>
+      <div class="card"><small>Ваши бонусы</small><b>1 240</b><span>до бесплатного капучино — 2 чашки</span><div class="bar"><i></i></div></div>
+      <div class="rows">
+        <div class="row"><span>Капучино, Globus</span><em>+140</em></div>
+        <div class="row"><span>Круассан + флэт уайт</span><em>+230</em></div>
+        <div class="row"><span>Бизнес-ланч, Novella</span><em>+380</em></div>
+      </div>
+      <div class="qr"><div></div>Покажите код бариста, и бонусы начислятся автоматически</div>
+    </div></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="corp reveal">
+      <div class="pic" role="img" aria-label="Багажник, полный стаканов кофе Next Door"></div>
+      <div class="txt">
+        <div class="eyebrow">Для офисов и событий</div>
+        <h2>Кофе на всю<br><em>команду</em></h2>
+        <p>Привезём кофе и выпечку на планёрку, встречу с клиентами, день рождения коллеги или презентацию. Соберём набор под количество гостей и бюджет, оформим в фирменную упаковку.</p>
+        <div class="opts"><span>Кофе-брейки</span><span>Завтраки в офис</span><span>Бизнес-ланчи</span><span>Торты на заказ</span></div>
+        <div><a class="btn btn-dark" target="_blank" rel="noopener" href="https://wa.me/77079996789?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BA%D0%BE%D1%84%D0%B5%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D1%84%D0%B8%D1%81%D0%B0.%20%D0%9D%D0%B0%20___%20%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA%2C%20%D0%B4%D0%B0%D1%82%D0%B0%3A%20___">Обсудить заказ</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow">Отзывы в 2GIS</div><h2>Возвращаются<br><em>за атмосферой</em></h2></div>
+      <p>4.8 в БЦ Globus и 4.6 в ЖК Novella, больше 800 оценок вместе.</p>
+    </div>
+    <div class="revs">
+      <div class="rev reveal"><div class="stars">★★★★★</div><q>Отличное место, вкусные напитки, десерты и обеды. Бариста знает, как подбодрить каждого клиента.</q><small>Арна · Globus · июнь 2026</small></div>
+      <div class="rev reveal"><div class="stars">★★★★★</div><q>Очень нравится, что кофейня близко к офису. Шикарный интерьер и очень вкусный кофе.</q><small>Гость · Globus · июнь 2026</small></div>
+      <div class="rev reveal"><div class="stars">★★★★★</div><q>A lovely and welcoming place. Friendly, attentive staff and a cozy atmosphere.</q><small>Mehmet · Novella · декабрь 2026</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="spots" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow">Адреса</div><h2>Две кофейни<br><em>рядом с вами</em></h2></div>
+      <p>Заходите на завтрак до работы или на обед. Можно посидеть с ноутбуком, а летом на террасе.</p>
+    </div>
+    <div class="spots reveal">
+      <div>
+        <div class="spot" role="button" tabindex="0" aria-pressed="true" data-q="Next Door coffee, Байзакова 225, Алматы">
+          <h3>ЖК Novella</h3>
+          <div class="addr">ул. Байзакова, 225</div>
+          <div class="meta"><span><b>08:00–23:00</b> ежедневно</span><span><b>4.6 ★</b> 636 оценок</span></div>
+          <div class="links"><a href="https://2gis.kz/almaty/firm/70000001050738563" target="_blank" rel="noopener">Маршрут в 2GIS</a><a href="https://wa.me/77079996789" target="_blank" rel="noopener">Написать</a></div>
+        </div>
+        <div class="spot" role="button" tabindex="0" aria-pressed="false" data-q="Next Door coffee, проспект Абая 109в, Алматы">
+          <h3>БЦ Globus</h3>
+          <div class="addr">пр. Абая, 109в, 1 этаж</div>
+          <div class="meta"><span><b>07:45–20:00</b></span><span><b>4.8 ★</b> 176 оценок</span></div>
+          <div class="links"><a href="https://2gis.kz/almaty/firm/70000001056922835" target="_blank" rel="noopener">Маршрут в 2GIS</a><a href="https://wa.me/77079996789" target="_blank" rel="noopener">Написать</a></div>
+        </div>
+      </div>
+      <div class="map"><iframe id="map" title="Карта" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Next%20Door%20coffee%2C%20%D0%91%D0%B0%D0%B9%D0%B7%D0%B0%D0%BA%D0%BE%D0%B2%D0%B0%20225%2C%20%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B&z=16&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow">@next.door.almaty</div><h2>Загляните<br><em>к нам в Instagram</em></h2></div>
+      <a class="btn btn-line" href="https://www.instagram.com/next.door.almaty/" target="_blank" rel="noopener">Подписаться</a>
+    </div>
+    <div class="gal">
+      <a href="https://www.instagram.com/next.door.almaty/" target="_blank" rel="noopener"><img loading="lazy" src="img/iced-hug.jpg" alt="Огромный стакан айс-американо Next Door"></a>
+      <a href="https://www.instagram.com/next.door.almaty/" target="_blank" rel="noopener"><img loading="lazy" src="img/latte.jpg" alt="Латте с рисунком"></a>
+      <a href="https://www.instagram.com/next.door.almaty/" target="_blank" rel="noopener"><img loading="lazy" src="img/storefront.jpg" alt="Вывеска Next Door и напитки"></a>
+      <a href="https://www.instagram.com/next.door.almaty/" target="_blank" rel="noopener"><img loading="lazy" src="img/berry-tea.jpg" alt="Ягодный чай со льдом"></a>
+      <a href="https://www.instagram.com/next.door.almaty/" target="_blank" rel="noopener"><img loading="lazy" src="img/cappuccino.jpg" alt="Капучино с надписью «сияй ярче»"></a>
+      <a href="https://www.instagram.com/next.door.almaty/" target="_blank" rel="noopener"><img loading="lazy" src="img/matcha.jpg" alt="Клубничная матча"></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div><span class="logo"><b>NEXT<br>DOOR</b><small>coffee&amp;bakery</small></span><p style="margin-top:22px;max-width:280px">Ваша любимая кофейня по соседству. Кофе, завтраки, десерты, обеды.</p></div>
+      <div><h4>Novella</h4><ul><li>Байзакова, 225</li><li>08:00–23:00</li></ul></div>
+      <div><h4>Globus</h4><ul><li>Абая, 109в, 1 этаж</li><li>07:45–20:00</li></ul></div>
+      <div><h4>Связь</h4><ul><li><a href="https://wa.me/77079996789" target="_blank" rel="noopener">+7 707 999 67 89</a></li><li><a href="https://www.instagram.com/next.door.almaty/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.threads.net/@next.door.almaty" target="_blank" rel="noopener">Threads</a></li></ul></div>
+    </div>
+    <div class="bot"><span>© 2026 Next Door coffee&amp;bakery, Алматы</span><span>Демо-версия сайта</span></div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" aria-label="Предзаказ">
+  <div class="hd"><h3>Предзаказ</h3><button class="x" id="close" aria-label="Закрыть">×</button></div>
+  <div class="bd">
+    <div id="lines"></div>
+    <div class="fld"><label>Кофейня</label>
+      <div class="seg" id="spotSeg"><button aria-pressed="true" data-v="ЖК Novella, Байзакова 225">Novella<small>Байзакова, 225</small></button><button aria-pressed="false" data-v="БЦ Globus, Абая 109в">Globus<small>Абая, 109в</small></button></div>
+    </div>
+    <div class="fld"><label>Когда заберёте</label>
+      <div class="times" id="times"><button aria-pressed="true" data-v="как можно скорее">Как можно скорее</button><button aria-pressed="false" data-v="через 15 минут">Через 15 мин</button><button aria-pressed="false" data-v="через 30 минут">Через 30 мин</button><button aria-pressed="false" data-v="через час">Через час</button></div>
+    </div>
+    <div class="fld"><label for="nm">Ваше имя</label><input id="nm" placeholder="Например, Айгерим" autocomplete="given-name"></div>
+    <div class="fld"><label for="cm">Пожелания</label><textarea id="cm" rows="2" placeholder="Альтернативное молоко, без сахара…"></textarea></div>
+  </div>
+  <div class="ft"><a class="btn btn-dark" id="send" href="#" target="_blank" rel="noopener">Отправить бариста в WhatsApp</a><p>Бариста подтвердит заказ и сумму в ответном сообщении</p></div>
+</aside>
+
+<script>
+const WA='77079996789';
+const MENU={
+ 'Кофе':[
+  {id:'cap',n:'Капучино',d:'Эспрессо и бархатная молочная пена. Классика, с которой начинается утро.',img:'img/tulips.jpg'},
+  {id:'lat',n:'Латте',d:'Мягкий, молочный, с рисунком от бариста.',img:'img/latte.jpg'},
+  {id:'icap',n:'Айс капучино',d:'Холодный капучино со льдом и пенкой.',img:'img/iced-hug.jpg',t:'Хит'},
+  {id:'cro2',n:'Капучино + круассан',d:'Утренний сет: свежий круассан и капучино.',img:'img/croissant-cup.jpg',t:'Завтрак'}
+ ],
+ 'Холодные напитки':[
+  {id:'lem',n:'Лимонады',d:'Малиновый, классический, мохито. Освежают в жару.',img:'img/drinks.jpg'},
+  {id:'mat',n:'Клубничная матча',d:'Матча с йогуртом и клубничным слоем.',img:'img/matcha.jpg',t:'Авторское'},
+  {id:'ber',n:'Ягодный чай со льдом',d:'Яркий, ягодный, с цитрусом.',img:'img/berry-tea.jpg'},
+  {id:'set',n:'Сет из пяти напитков',d:'Для компании: соберём ассорти на выбор.',img:'img/storefront.jpg'}
+ ],
+ 'Завтраки и обеды':[
+  {id:'eng',n:'Английский завтрак',d:'Яйца, колбаски, фасоль, бекон, тосты и салат.',img:'img/breakfast.jpg',t:'Весь день'},
+  {id:'wok',n:'Лапша с креветками',d:'Вок с овощами и креветками в соусе.',img:'img/noodles.jpg'},
+  {id:'sal',n:'Салат с хрустящей курицей',d:'Микс салата, томаты и курица в панировке.',img:'img/salad.jpg'},
+  {id:'bow',n:'Боул с роллами',d:'Рисовые роллы на подушке из зелени.',img:'img/bowl.jpg'}
+ ],
+ 'Выпечка и десерты':[
+  {id:'qui',n:'Киш с брокколи',d:'Песочная основа, сливочная заливка, томаты черри.',img:'img/quiche.jpg'},
+  {id:'tar',n:'Тарталетки с безе',d:'Хрустящая корзинка и воздушное безе.',img:'img/tarts.jpg'},
+  {id:'cho',n:'Шоколадный торт',d:'Шоколадный бисквит с шоколадной начинкой.',img:'img/choco-cake.jpg'},
+  {id:'coo',n:'Печенье к кофе',d:'С фундуком и карамелью, с кокосом.',img:'img/cookies.jpg'}
+ ]
+};
+const ALL={};Object.values(MENU).flat().forEach(i=>ALL[i.id]=i);
+const cart={};
+const $=s=>document.querySelector(s);
+const tabs=$('#tabs'),grid=$('#grid');
+Object.keys(MENU).forEach((k,i)=>{const b=document.createElement('button');b.className='tab';b.role='tab';b.textContent=k;b.setAttribute('aria-selected',i==0);b.onclick=()=>{tabs.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t==b));render(k)};tabs.appendChild(b)});
+function render(k){grid.innerHTML=MENU[k].map(i=>`<div class="item"><div class="ph"><img loading="lazy" src="${i.img}" alt="${i.n}"></div>${i.t?`<div class="tag">${i.t}</div>`:''}<h3>${i.n}</h3><p>${i.d}</p><div class="add" data-id="${i.id}"><button class="go">В заказ +</button><div class="q"><button data-d="-1" aria-label="Меньше">−</button><span></span><button data-d="1" aria-label="Больше">+</button></div></div></div>`).join('');sync()}
+grid.addEventListener('click',e=>{const a=e.target.closest('.add');if(!a)return;const id=a.dataset.id;if(e.target.classList.contains('go'))cart[id]=1;else if(e.target.dataset.d)cart[id]=(cart[id]||0)+ +e.target.dataset.d;if(cart[id]<=0)delete cart[id];sync()});
+function sync(){document.querySelectorAll('.add').forEach(a=>{const q=cart[a.dataset.id]||0;a.classList.toggle('on',q>0);a.querySelector('.q span').textContent=q});const n=Object.values(cart).reduce((a,b)=>a+b,0);$('#cartN').textContent=n||'';drawLines();link()}
+function drawLines(){const ids=Object.keys(cart);$('#lines').innerHTML=ids.length?ids.map(id=>`<div class="line"><img src="${ALL[id].img}" alt=""><b>${ALL[id].n}</b><div class="st"><button data-id="${id}" data-d="-1" aria-label="Меньше">−</button><span>${cart[id]}</span><button data-id="${id}" data-d="1" aria-label="Больше">+</button></div></div>`).join(''):'<div class="empty">Пока пусто. Добавьте напитки и выпечку из меню.</div>'}
+$('#lines').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cart[b.dataset.id]+= +b.dataset.d;if(cart[b.dataset.id]<=0)delete cart[b.dataset.id];sync()});
+function seg(sel){document.querySelector(sel).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));link()})}
+seg('#spotSeg');seg('#times');
+['#nm','#cm'].forEach(s=>$(s).addEventListener('input',link));
+function link(){const ids=Object.keys(cart);const spot=$('#spotSeg [aria-pressed=true]').dataset.v,t=$('#times [aria-pressed=true]').dataset.v;let m='Здравствуйте! Предзаказ навынос:\n'+(ids.length?ids.map(id=>`• ${ALL[id].n} × ${cart[id]}`).join('\n'):'• (выберу на месте)')+`\n\nКофейня: ${spot}\nЗаберу: ${t}`;const nm=$('#nm').value.trim(),cm=$('#cm').value.trim();if(nm)m+=`\nИмя: ${nm}`;if(cm)m+=`\nПожелания: ${cm}`;$('#send').href=`https://wa.me/${WA}?text=${encodeURIComponent(m)}`}
+const open=v=>document.body.classList.toggle('open',v);
+$('#cartBtn').onclick=()=>open(true);$('#close').onclick=()=>open(false);$('#scrim').onclick=()=>open(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+render('Кофе');
+// map switch
+document.querySelectorAll('.spot').forEach(s=>s.addEventListener('click',e=>{if(e.target.closest('a'))return;document.querySelectorAll('.spot').forEach(x=>x.setAttribute('aria-pressed',x==s));$('#map').src='https://maps.google.com/maps?q='+encodeURIComponent(s.dataset.q)+'&z=16&output=embed'}));
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
