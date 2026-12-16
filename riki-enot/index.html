@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Рики Енот · фотограф Ришат, Алматы</title>
+<meta name="description" content="Фотограф в Алматы: фотосессии, мероприятия, камерные свадьбы, выписки и gender party, танцевальные фестивали. 10+ лет, 2000+ съёмок. Запись в WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Manrope:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d0c0b;--ink2:#151412;--ink3:#1d1b18;--line:rgba(240,232,218,.12);
+  --paper:#efe8dc;--mute:#8d867b;--text:#d8d1c4;--acc:#e0662f;--acc2:#f08a55;
+  --serif:'Fraunces',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font:300 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.mono{font:400 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.eyebrow{font:400 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.02;color:var(--paper);letter-spacing:-.01em}
+h2{font-size:clamp(40px,5.6vw,78px)}
+h1 em,h2 em{font-style:italic;color:var(--acc2)}
+section{padding:130px 0}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:17px 28px;border-radius:999px;font:500 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;transition:.25s;cursor:pointer;border:1px solid var(--line)}
+.btn.solid{background:var(--acc);border-color:var(--acc);color:#140a05}
+.btn.solid:hover{background:var(--acc2)}
+.btn.ghost{color:var(--paper)}
+.btn.ghost:hover{border-color:var(--paper)}
+.btn svg{width:18px;height:18px}
+
+/* photo frame with film placeholder fallback */
+.ph{position:relative;overflow:hidden;background:var(--ink3)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .6s}
+.ph.miss img{opacity:0}
+.ph.miss::after{content:attr(data-label);position:absolute;inset:0;display:flex;align-items:flex-end;padding:16px;font:400 10px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);
+  background:radial-gradient(120% 90% at 30% 20%,#2a2621 0,#141311 70%)}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.35s}
+header.solid{background:rgba(13,12,11,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:80px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--paper)}
+.logo b{font:400 22px/1 var(--serif);font-style:italic}
+.logo span{font:400 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);border-left:1px solid var(--line);padding-left:12px}
+.rec{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(224,102,47,.18);animation:rec 1.6s infinite}
+@keyframes rec{50%{opacity:.25}}
+.nav nav{display:flex;gap:30px;font-size:13px;letter-spacing:.06em}
+.nav nav a{opacity:.75}.nav nav a:hover{opacity:1;color:var(--acc2)}
+.nav .btn{padding:12px 20px;font-size:12px}
+@media(max-width:960px){.nav nav{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;padding:0}
+.hero-txt{display:flex;flex-direction:column;justify-content:flex-end;padding:140px 56px 70px max(32px,calc((100vw - 1280px)/2 + 32px))}
+.hero h1{font-size:clamp(52px,7.4vw,112px);margin:26px 0 30px}
+.hero p.lead{max-width:470px;font-size:18px;color:var(--text)}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.hero-pic{position:relative}
+.hero-pic .ph{position:absolute;inset:0}
+.hero-pic .exif{position:absolute;left:24px;right:24px;bottom:24px;display:flex;justify-content:space-between;color:rgba(255,255,255,.7);mix-blend-mode:difference}
+.hero-pic .corner{position:absolute;width:26px;height:26px;border:1px solid rgba(255,255,255,.55)}
+.c1{top:100px;left:24px;border-right:0!important;border-bottom:0!important}.c2{top:100px;right:24px;border-left:0!important;border-bottom:0!important}
+.c3{bottom:60px;left:24px;border-right:0!important;border-top:0!important}.c4{bottom:60px;right:24px;border-left:0!important;border-top:0!important}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero-pic{height:68vh;order:-1}.hero-txt{padding:40px 24px 60px}}
+
+/* stats */
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:44px 26px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font:300 clamp(44px,5vw,68px)/1 var(--serif);color:var(--paper)}
+.stat b i{color:var(--acc2);font-style:normal}
+.stat span{display:block;margin-top:12px;font-size:14px;color:var(--mute)}
+@media(max-width:760px){.stats .wrap{grid-template-columns:1fr 1fr}.stat{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+
+/* manifesto */
+.about{display:grid;grid-template-columns:5fr 7fr;gap:80px;align-items:center}
+.about .ph{aspect-ratio:4/5}
+.about blockquote{font:300 clamp(30px,3.4vw,48px)/1.15 var(--serif);color:var(--paper);margin:28px 0 30px}
+.about blockquote em{color:var(--acc2)}
+.about p{max-width:560px;margin-bottom:16px}
+.sign{margin-top:28px;font:italic 300 26px/1 var(--serif);color:var(--paper)}
+@media(max-width:900px){.about{grid-template-columns:1fr;gap:40px}}
+
+/* services */
+.svc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:60px;flex-wrap:wrap}
+.svc-head p{max-width:420px;color:var(--mute)}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line)}
+.card{background:var(--ink);padding:0 0 30px;display:flex;flex-direction:column;cursor:pointer;transition:background .3s}
+.card:hover{background:var(--ink2)}
+.card .ph{aspect-ratio:4/3}
+.card:hover img{transform:scale(1.04)}
+.card .in{padding:24px 26px 0}
+.card .no{font:400 11px/1 var(--mono);color:var(--acc)}
+.card h3{font-size:30px;margin:14px 0 10px}
+.card p{font-size:15px;color:var(--mute)}
+.card .go{margin-top:auto;padding:22px 26px 0;font:500 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--paper)}
+.card .go::after{content:' →';color:var(--acc)}
+@media(max-width:960px){.svc{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.svc{grid-template-columns:1fr}}
+
+/* portfolio */
+#works{background:var(--ink2)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:40px 0 36px}
+.filters button{background:none;border:1px solid var(--line);color:var(--text);padding:10px 18px;border-radius:999px;font:400 13px/1 var(--sans);cursor:pointer;transition:.2s}
+.filters button.on,.filters button:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.grid{columns:3 320px;column-gap:14px}
+.grid .ph{break-inside:avoid;margin-bottom:14px;cursor:zoom-in}
+.grid .ph img{height:auto;min-height:220px}
+.grid .ph.miss{aspect-ratio:4/5}
+.grid .ph .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font-size:13px;opacity:0;transition:.3s}
+.grid .ph:hover .cap{opacity:1}
+.grid .ph:hover img{transform:scale(1.03)}
+.grid .ph.hide{display:none}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(8,8,7,.96);display:none;align-items:center;justify-content:center;flex-direction:column;padding:60px 70px}
+.lb.on{display:flex}
+.lb img{max-height:78vh;max-width:100%;object-fit:contain}
+.lb .bar{display:flex;gap:24px;align-items:center;margin-top:22px;color:var(--text);font-size:14px;flex-wrap:wrap;justify-content:center}
+.lb .x,.lb .ar{position:absolute;background:none;border:0;color:var(--paper);font:300 34px/1 var(--sans);cursor:pointer;padding:14px}
+.lb .x{top:14px;right:18px}.lb .prev{left:10px;top:50%}.lb .next{right:10px;top:50%}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:64px;counter-reset:s}
+.step{border-top:1px solid var(--line);padding-top:24px}
+.step::before{counter-increment:s;content:'0' counter(s);font:300 48px/1 var(--serif);color:var(--acc2);display:block;margin-bottom:18px}
+.step h3{font-size:24px;margin-bottom:10px}
+.step p{font-size:15px;color:var(--mute)}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+
+/* booking */
+.book{background:var(--paper);color:#2a2622}
+.book h2{color:#14110e}.book h2 em{color:var(--acc)}
+.book .eyebrow{color:var(--acc)}
+.bk{display:grid;grid-template-columns:1.3fr 1fr;gap:70px;margin-top:56px}
+.fld{margin-bottom:30px}
+.fld>label{display:block;font:400 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#7b7368;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{display:none}
+.chips label{padding:11px 18px;border:1px solid rgba(20,17,14,.2);border-radius:999px;font-size:14px;cursor:pointer;transition:.2s}
+.chips input:checked+label{background:#14110e;color:var(--paper);border-color:#14110e}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.book input[type=date],.book input[type=text],.book textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(20,17,14,.25);padding:10px 0;font:400 17px var(--sans);color:#14110e;outline:none}
+.book textarea{resize:vertical;min-height:70px}
+.book input:focus,.book textarea:focus{border-color:var(--acc)}
+.sum{background:#14110e;color:var(--text);padding:36px;border-radius:4px;position:sticky;top:110px;align-self:start}
+.sum h3{font-size:30px;margin-bottom:22px}
+.sum dl{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;font-size:15px;margin-bottom:28px}
+.sum dt{color:var(--mute)}.sum dd{color:var(--paper);text-align:right}
+.sum .btn{width:100%;justify-content:center}
+.sum small{display:block;margin-top:16px;color:var(--mute);font-size:13px;line-height:1.5}
+@media(max-width:900px){.bk{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+
+/* course */
+.course{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.course .ph{aspect-ratio:1/1}
+.course ul{list-style:none;margin:28px 0 34px}
+.course li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:16px}
+.course li::before{content:'—';color:var(--acc)}
+@media(max-width:900px){.course{grid-template-columns:1fr}}
+
+/* contact */
+.contact{text-align:center;padding:150px 0 110px;border-top:1px solid var(--line)}
+.contact h2{font-size:clamp(46px,8vw,120px);margin:24px 0 40px}
+.contact .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.wa-float svg{width:28px;height:28px}
+
+.rv{opacity:0;transform:translateY(30px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.rec{animation:none}}
+@media(max-width:600px){.wrap{padding:0 22px}section{padding:90px 0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></symbol></svg>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#"><i class="rec"></i><b>Рики Енот</b><span>фотограф · Алматы</span></a>
+    <nav><a href="#about">Обо мне</a><a href="#services">Съёмки</a><a href="#works">Портфолио</a><a href="#book">Запись</a><a href="#course">Курс</a></nav>
+    <a class="btn ghost" href="#book">Забронировать дату</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-txt">
+    <div class="eyebrow">Ришат · фотограф в Алматы с 2014</div>
+    <h1>Добро,<br><em>застывшее</em><br>во времени</h1>
+    <p class="lead">Снимаю живые эмоции: семейные и личные фотосессии, мероприятия, камерные свадьбы, выписки и танцевальные фестивали. Без скованных поз, с вниманием к людям.</p>
+    <div class="cta">
+      <a class="btn solid" href="#book">Выбрать съёмку</a>
+      <a class="btn ghost" href="#works">Смотреть портфолио</a>
+    </div>
+  </div>
+  <div class="hero-pic">
+    <div class="ph" data-label="hero · главный кадр"><img data-src="hero" alt="Работа фотографа Рики Енот"></div>
+    <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+    <div class="exif mono"><span>● REC</span><span>f/1.8 · 1/250 · ISO 400</span></div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap">
+    <div class="stat rv"><b>10<i>+</i></b><span>лет за камерой</span></div>
+    <div class="stat rv"><b>2000<i>+</i></b><span>проведённых съёмок</span></div>
+    <div class="stat rv"><b>24</b><span>танцевальных фестиваля за 3 года</span></div>
+    <div class="stat rv"><b>271</b><span>историй в Instagram</span></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="ph rv" data-label="портрет Ришата"><img data-src="about" alt="Ришат, фотограф"></div>
+    <div class="rv">
+      <div class="eyebrow">Обо мне</div>
+      <blockquote>«Фотография — это <em>добро</em>, застывшее во времени»</blockquote>
+      <p>Меня зовут Ришат, в Instagram я Рики Енот. Фотографирую с 2014 года, профессионально с 2016-го. За это время было больше двух тысяч съёмок: от первых часов малыша после роддома до сцены танцевального фестиваля.</p>
+      <p>Моя задача, чтобы на съёмке было спокойно и весело, а на фото вы остались собой. Подскажу с образом и локацией, поймаю настоящие эмоции и отдам кадры, которые хочется пересматривать через годы.</p>
+      <div class="sign">Ришат</div>
+    </div>
+  </div>
+</section>
+
+<section id="services" style="padding-top:40px">
+  <div class="wrap">
+    <div class="svc-head">
+      <div><div class="eyebrow">Съёмки</div><h2 style="margin-top:20px">Что я <em>снимаю</em></h2></div>
+      <p>Выберите формат, и он сразу подставится в форму записи. Стоимость и детали обсудим в WhatsApp.</p>
+    </div>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section id="works">
+  <div class="wrap">
+    <div class="eyebrow">Портфолио</div>
+    <h2 style="margin-top:20px">Кадры, за которые <em>не стыдно</em></h2>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<div class="lb" id="lb">
+  <button class="x" aria-label="Закрыть">×</button>
+  <button class="ar prev" aria-label="Назад">‹</button><button class="ar next" aria-label="Вперёд">›</button>
+  <img id="lbImg" alt="">
+  <div class="bar"><span id="lbCap"></span><a class="btn solid" id="lbBtn" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Хочу такую съёмку</a></div>
+</div>
+
+<section id="process">
+  <div class="wrap">
+    <div class="eyebrow">Как проходит</div>
+    <h2 style="margin-top:20px">От заявки <em>до готовых</em> фото</h2>
+    <div class="steps">
+      <div class="step rv"><h3>Знакомимся</h3><p>Пишете в WhatsApp: что за событие, дата, сколько человек. Подберу формат и назову стоимость.</p></div>
+      <div class="step rv"><h3>Готовимся</h3><p>Обсуждаем образы, локацию или студию, тайминг. На мероприятии заранее узнаю ключевые моменты.</p></div>
+      <div class="step rv"><h3>Снимаем</h3><p>Работаю легко и без напряжения: подскажу позы, но больше ловлю живое. Дети и бабушки тоже расслабятся.</p></div>
+      <div class="step rv"><h3>Отдаю фото</h3><p>Отбираю лучшие кадры, делаю цветокоррекцию и ретушь, присылаю ссылкой в полном размере.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="eyebrow">Запись</div>
+    <h2 style="margin-top:20px">Забронировать <em>дату</em></h2>
+    <div class="bk">
+      <form id="form" onsubmit="return false">
+        <div class="fld"><label>Формат съёмки</label><div class="chips" id="typeChips"></div></div>
+        <div class="row">
+          <div class="fld"><label for="date">Дата</label><input type="date" id="date"></div>
+          <div class="fld"><label for="place">Где</label><input type="text" id="place" placeholder="Студия, улица, ресторан…"></div>
+        </div>
+        <div class="fld"><label>Длительность</label><div class="chips" id="durChips"></div></div>
+        <div class="fld"><label>Сколько человек в кадре</label><div class="chips" id="pplChips"></div></div>
+        <div class="fld"><label for="name">Как к вам обращаться</label><input type="text" id="name" placeholder="Имя"></div>
+        <div class="fld"><label for="note">Пожелания</label><textarea id="note" placeholder="Идея, референсы, повод…"></textarea></div>
+      </form>
+      <aside class="sum">
+        <h3>Ваша заявка</h3>
+        <dl id="sum"></dl>
+        <a class="btn solid" id="send" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Отправить в WhatsApp</a>
+        <small>Откроется WhatsApp с готовым сообщением. Ришат ответит, свободна ли дата, и назовёт стоимость.</small>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="course">
+  <div class="wrap course">
+    <div class="ph rv" data-label="курс «Библия Енота»"><img data-src="course" alt="Курс по фотографии"></div>
+    <div class="rv">
+      <div class="eyebrow">Обучение</div>
+      <h2 style="margin-top:20px">Курс «Библия <em>Енота</em>»</h2>
+      <p style="margin-top:24px;max-width:520px">Десять лет опыта в одном курсе для тех, кто хочет снимать людей и события: от настройки камеры до работы с клиентом.</p>
+      <ul>
+        <li>Свет, композиция и настройки без воды</li>
+        <li>Как снимать мероприятия и не пропустить главное</li>
+        <li>Работа с людьми в кадре: позы, эмоции, дети</li>
+        <li>Обработка и отдача фото, первые клиенты</li>
+      </ul>
+      <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/77073091207?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%20%D0%BA%D1%83%D1%80%D1%81%20%C2%AB%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D1%8F%20%D0%95%D0%BD%D0%BE%D1%82%D0%B0%C2%BB."><svg><use href="#wa"/></svg>Узнать о курсе</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap">
+    <div class="eyebrow">Алматы и выезд</div>
+    <h2>Давайте <em>снимем</em><br>вашу историю</h2>
+    <div class="cta">
+      <a class="btn solid" href="https://wa.me/77073091207" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>+7 707 309 12 07</a>
+      <a class="btn ghost" href="https://www.instagram.com/riki_enot/" target="_blank" rel="noopener">Instagram @riki_enot</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© Рики Енот · Ришат, фотограф, Алматы</span><span>Фото: работы автора из Instagram @riki_enot</span></div></footer>
+<a class="wa-float" href="https://wa.me/77073091207" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<script>
+const WA='77073091207';
+// фото: [файл без .jpg, категория, подпись]
+const works=[
+ ['portrait-01','portrait','Индивидуальная фотосессия'],
+ ['family-01','family','Семейная прогулка'],
+ ['event-01','event','Репортаж с мероприятия'],
+ ['dance-01','dance','Танцевальный фестиваль'],
+ ['portrait-02','portrait','Портрет'],
+ ['baby-01','family','Выписка из роддома'],
+ ['event-02','event','Корпоратив'],
+ ['wedding-01','wedding','Камерная свадьба'],
+ ['dance-02','dance','Батл на фестивале'],
+ ['family-02','family','Семейная фотосессия'],
+ ['portrait-03','portrait','Женский портрет'],
+ ['event-03','event','Праздник'],
+ ['wedding-02','wedding','Свадебная прогулка'],
+ ['dance-03','dance','Сцена'],
+ ['gender-01','family','Gender party'],
+ ['portrait-04','portrait','Мужской портрет'],
+ ['event-04','event','Деловое событие'],
+ ['dance-04','dance','Закулисье фестиваля'],
+];
+const cats={all:'Все',portrait:'Портреты',family:'Семья и дети',wedding:'Свадьбы',event:'Мероприятия',dance:'Танцы'};
+const services=[
+ ['Индивидуальная фотосессия','Портрет, love story, контент для соцсетей. Студия или город.','portrait-01','Индивидуальная'],
+ ['Семейная фотосессия','Тёплые кадры всей семьёй, с детьми и старшими.','family-01','Семейная'],
+ ['Мероприятия','Дни рождения, корпоративы, конференции. Репортаж без пропусков.','event-01','Мероприятие'],
+ ['Камерные свадьбы','Небольшие свадьбы и росписи: сборы, церемония, ужин.','wedding-01','Свадьба'],
+ ['Выписка и gender party','Самые первые кадры малыша и праздник ожидания.','baby-01','Выписка / gender party'],
+ ['Танцевальные фестивали','24 фестиваля за три года: сцена, батлы, атмосфера.','dance-01','Фестиваль'],
+];
+function setImg(el){const img=el.querySelector('img');if(!img)return;const n=img.dataset.src;
+  img.onerror=()=>el.classList.add('miss');img.src='img/'+n+'.jpg';}
+
+// services
+const svc=document.getElementById('svc');
+services.forEach((s,i)=>{const a=document.createElement('a');a.className='card rv';a.href='#book';
+ a.innerHTML=`<div class="ph" data-label="${s[0]}"><img data-src="${s[2]}" alt="${s[0]}" loading="lazy"></div><div class="in"><div class="no">0${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div><span class="go">Записаться</span>`;
+ a.onclick=()=>{const r=document.querySelector(`#typeChips input[value="${s[3]}"]`);if(r){r.checked=true;upd()}};svc.appendChild(a)});
+
+// portfolio
+const grid=document.getElementById('grid'),filters=document.getElementById('filters');
+works.forEach((w,i)=>{const d=document.createElement('div');d.className='ph';d.dataset.cat=w[1];d.dataset.label=cats[w[1]]+' · '+w[2];
+ d.innerHTML=`<img data-src="${w[0]}" alt="${w[2]}" loading="lazy"><div class="cap">${w[2]}</div>`;d.onclick=()=>openLb(i);grid.appendChild(d)});
+Object.entries(cats).forEach(([k,v],i)=>{const b=document.createElement('button');b.textContent=v;if(!i)b.className='on';
+ b.onclick=()=>{filters.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  grid.querySelectorAll('.ph').forEach(p=>p.classList.toggle('hide',k!=='all'&&p.dataset.cat!==k))};filters.appendChild(b)});
+document.querySelectorAll('.ph').forEach(setImg);
+
+// lightbox
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap'),lbBtn=document.getElementById('lbBtn');let cur=0;
+function vis(){return works.map((w,i)=>i).filter(i=>!grid.children[i].classList.contains('hide')&&!grid.children[i].classList.contains('miss'))}
+function openLb(i){if(grid.children[i].classList.contains('miss'))return;cur=i;const w=works[i];lbImg.src='img/'+w[0]+'.jpg';lbImg.alt=w[2];lbCap.textContent=w[2];
+ lbBtn.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Здравствуйте, Ришат! Увидел(а) на сайте кадр «'+w[2]+'». Хочу похожую съёмку.');lb.classList.add('on')}
+function step(d){const v=vis();const k=v.indexOf(cur);openLb(v[(k+d+v.length)%v.length])}
+lb.querySelector('.x').onclick=()=>lb.classList.remove('on');lb.querySelector('.prev').onclick=()=>step(-1);lb.querySelector('.next').onclick=()=>step(1);
+lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+
+// booking
+function chips(id,name,list,def){const c=document.getElementById(id);list.forEach((v,i)=>{const k=id+i;
+ c.insertAdjacentHTML('beforeend',`<input type="radio" name="${name}" id="${k}" value="${v}" ${v===def?'checked':''}><label for="${k}">${v}</label>`)});c.onchange=upd}
+chips('typeChips','type',services.map(s=>s[3]).concat('Другое'),'Индивидуальная');
+chips('durChips','dur',['1 час','2 часа','3–4 часа','Весь день'],'1 час');
+chips('pplChips','ppl',['1','2','3–5','6+','Гости мероприятия'],'1');
+const dt=document.getElementById('date');const t=new Date();t.setDate(t.getDate()+1);dt.min=t.toISOString().slice(0,10);
+['date','place','name','note'].forEach(i=>document.getElementById(i).oninput=upd);
+const val=n=>(document.querySelector(`input[name="${n}"]:checked`)||{}).value;
+function fmt(d){if(!d)return'обсудим';const x=new Date(d+'T12:00');return x.toLocaleDateString('ru-RU',{day:'numeric',month:'long',weekday:'short'})}
+function upd(){const o={'Съёмка':val('type'),'Дата':fmt(dt.value),'Где':document.getElementById('place').value||'подскажите',
+ 'Длительность':val('dur'),'Людей':val('ppl')};
+ document.getElementById('sum').innerHTML=Object.entries(o).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
+ const nm=document.getElementById('name').value,nt=document.getElementById('note').value;
+ let m='Здравствуйте, Ришат!'+(nm?' Меня зовут '+nm+'.':'')+' Хочу записаться на съёмку с сайта:\n'+Object.entries(o).map(([k,v])=>'• '+k+': '+v).join('\n');
+ if(nt)m+='\n• Пожелания: '+nt;m+='\nСвободна ли дата и сколько это будет стоить?';
+ document.getElementById('send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(m)}
+upd();
+
+// header + reveal
+const hd=document.getElementById('top');addEventListener('scroll',()=>hd.classList.toggle('solid',scrollY>40),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
