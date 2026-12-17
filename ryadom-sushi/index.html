@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ryadom Sushi — суши, пицца и крылышки с доставкой по Алматы</title>
 <meta name="description" content="Ryadom Sushi, Шугыла, Алматы. Роллы, пицца, сеты и крылышки. Готовим за 11 минут, доставка по Алматы, −10% на самовывоз, Kaspi Red.">
-<link rel="icon" href="img/stork.png">
+<link rel="icon" href="img/stork3d-head.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .hd{display:flex;align-items:center;gap:28px;height:70px}
 .logo{display:flex;align-items:center;gap:10px}
-.logo img{width:42px;height:42px;object-fit:contain}
+.logo img{width:44px;height:44px;object-fit:cover;object-position:left top;border-radius:50%;background:var(--cream)}
 .logo .wm{font-family:Oswald;font-weight:700;line-height:.85;font-size:22px;text-transform:uppercase}
 .logo .wm span{display:block;color:var(--or);font-size:15px;letter-spacing:.12em}
 nav{display:flex;gap:24px;font-weight:700;font-size:15px;margin-left:auto}
@@ -53,7 +53,7 @@ nav a:hover{color:var(--or)}
 .art{position:relative;justify-self:center;width:min(440px,100%)}
 .art .frame{border-radius:36px;overflow:hidden;aspect-ratio:612/1000;background:var(--or);box-shadow:0 40px 80px -40px rgba(240,78,0,.6);transform:rotate(2deg)}
 .art .frame img{width:100%;height:100%;object-fit:cover}
-.art .sticker{position:absolute;left:-90px;bottom:-30px;width:210px;filter:drop-shadow(0 14px 18px rgba(0,0,0,.18));animation:bob 3.2s ease-in-out infinite}
+.art .sticker{position:absolute;left:-110px;bottom:-40px;width:250px;filter:drop-shadow(0 14px 18px rgba(0,0,0,.18));animation:bob 3.2s ease-in-out infinite}
 .bubble{position:absolute;background:#fff;border-radius:18px;padding:12px 16px;font-weight:800;font-size:15px;box-shadow:0 12px 30px -12px rgba(0,0,0,.25);white-space:nowrap}
 .bubble:after{content:"";position:absolute;width:16px;height:16px;background:#fff;transform:rotate(45deg)}
 .art .bubble{left:-120px;bottom:180px}
@@ -135,8 +135,8 @@ section{padding:100px 0}
 .road .st.on i{background:var(--or);border-color:var(--or)}
 .road .st b{font-family:Oswald;font-size:34px;display:block}
 .road .st span{color:#bdb3ab;font-size:14px}
-.rider{position:absolute;top:-10px;left:0;width:120px;transition:left .1s linear}
-.rider img{width:100%;border-radius:20px}
+.rider{position:absolute;top:-8px;left:0;width:170px;transition:left .1s linear}
+.rider img{width:100%}
 .track .cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:110px}
 .track .cmp div{border-radius:var(--r);padding:28px;background:#221e1c}
 .track .cmp div.us{background:var(--or)}
@@ -153,6 +153,7 @@ section{padding:100px 0}
 .pr h3{font-family:Oswald;font-size:30px;text-transform:uppercase;font-weight:600;margin-bottom:6px}
 .pr p{color:var(--mute);line-height:1.5}
 .pr.wide{grid-row:span 2}
+.pr img.cut{object-fit:contain;background:radial-gradient(circle at 50% 60%,#FF8A4C,#FF6414 70%);padding:10px 0 0;object-position:center bottom}
 .pr.wide img{aspect-ratio:auto;flex:1;min-height:300px;object-position:62% center}
 @media(max-width:900px){.promos{grid-template-columns:1fr 1fr}.pr.wide{grid-row:auto;grid-column:1/-1}}
 @media(max-width:560px){.promos{grid-template-columns:1fr}}
@@ -164,6 +165,7 @@ section{padding:100px 0}
 .sg::-webkit-scrollbar{display:none}
 .sg figure{flex:0 0 300px;scroll-snap-align:start;border-radius:var(--r);overflow:hidden;background:#fff;color:var(--ink)}
 .sg figure img{width:100%;aspect-ratio:1;object-fit:cover}
+.sg figure img.cutf{object-fit:contain;background:var(--cream);padding:18px}
 .sg figure.tall img{aspect-ratio:auto;height:300px;object-fit:cover;object-position:center 30%}
 .sg figcaption{padding:14px 16px;font-weight:700;font-size:15px}
 .storks .big-stork{position:absolute;right:3%;top:-34px;width:130px;transform:rotate(8deg)}
@@ -213,7 +215,7 @@ footer p{font-size:14px;line-height:1.6}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:#fff;z-index:90;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
 .drawer.open{transform:none}
 .dh{display:flex;align-items:center;gap:12px;padding:20px 22px;border-bottom:1px solid var(--line)}
-.dh img{width:52px}
+.dh img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:left top;background:var(--cream)}
 .dh h3{font-family:Oswald;font-size:30px;text-transform:uppercase;flex:1}
 .dh .x{width:44px;height:44px;border-radius:50%;background:var(--cream);font-size:22px}
 .db{flex:1;overflow:auto;padding:18px 22px;display:flex;flex-direction:column;gap:18px}
@@ -249,7 +251,7 @@ footer p{font-size:14px;line-height:1.6}
 
 <header>
   <div class="wrap hd">
-    <a href="#top" class="logo" aria-label="Ryadom Sushi"><img src="img/stork.png" alt=""><div class="wm">Ryadom<span>Sushi</span></div></a>
+    <a href="#top" class="logo" aria-label="Ryadom Sushi"><img src="img/stork3d-head.png" alt=""><div class="wm">Ryadom<span>Sushi</span></div></a>
     <nav><a href="#menu">Меню</a><a href="#sets">Сеты</a><a href="#delivery">Доставка</a><a href="#promo">Акции</a><a href="#contacts">Контакты</a></nav>
     <a class="call" href="tel:+77003180302">8 700 318 03 02</a>
     <a class="btn btn-or" href="#menu">Заказать</a>
@@ -275,10 +277,10 @@ footer p{font-size:14px;line-height:1.6}
       </div>
     </div>
     <div class="art">
-      <div class="frame"><img src="img/stork-cloud.jpg" alt="Аист Ryadom Sushi ловит роллы и пиццу"></div>
+      <div class="frame"><img src="img/stork3d-hero.jpg" alt="Аист Ryadom Sushi ловит роллы и пиццу" style="object-position:30% center"></div>
       <div class="badge"><div><b>11</b>минут<br>готовим</div></div>
       <div class="bubble">Сәлем! Что сегодня закажем?</div>
-      <img class="sticker" src="img/stork.png" alt="Аист-курьер Ryadom Sushi">
+      <img class="sticker" src="img/stork3d-bag.png" alt="Аист-курьер Ryadom Sushi">
     </div>
   </div>
 </section>
@@ -320,7 +322,7 @@ footer p{font-size:14px;line-height:1.6}
     </div>
     <div class="road" id="road">
       <div class="ln"></div>
-      <div class="rider" id="rider"><img src="img/stork-scooter.jpg" alt="Аист на скутере"></div>
+      <div class="rider" id="rider"><img src="img/stork3d-scooter.png" alt="Аист на скутере"></div>
       <div class="st" style="left:8%"><i>📝</i><b>11:00</b><span>Заказ принят</span></div>
       <div class="st" style="left:50%"><i>🍣</i><b>11:11</b><span>Роллы готовы</span></div>
       <div class="st" style="left:92%"><i>🏡</i><b>11:30</b><span>Уже у вашей двери</span></div>
@@ -339,9 +341,9 @@ footer p{font-size:14px;line-height:1.6}
       <p>Следите за розыгрышами в Instagram: каждый месяц дарим роллы подписчикам.</p>
     </div>
     <div class="promos">
-      <div class="pr wide rv"><img src="img/stork-bday.jpg" alt="Скидка 10% именинникам"><div class="t"><h3>−10% в день рождения</h3><p>Туған күніңізбен! Отмечайте с Ryadom Sushi: скидка 10% именинникам.</p></div></div>
+      <div class="pr wide rv"><img class="cut" src="img/stork3d-bag.png" alt="Скидка 10% именинникам"><div class="t"><h3>−10% в день рождения</h3><p>Туған күніңізбен! Отмечайте с Ryadom Sushi: скидка 10% именинникам.</p></div></div>
       <div class="pr rv"><img src="img/wings.jpg" alt="8 острых крылышек за 1690 тенге"><div class="t"><h3>8 крылышек — 1 690 ₸</h3><p>Острые, хрустящие, в фирменной панировке.</p></div></div>
-      <div class="pr rv"><img src="img/stork-gift.jpg" alt="Подарим роллы за комментарий"><div class="t"><h3>Роллы за комментарий</h3><p>Самый залайканный комментарий под постом получает сет в подарок.</p></div></div>
+      <div class="pr rv"><img src="img/stork3d-portrait.jpg" alt="Подарим роллы за комментарий" style="object-position:center 25%"><div class="t"><h3>Роллы за комментарий</h3><p>Самый залайканный комментарий под постом получает сет в подарок.</p></div></div>
       <div class="pr rv"><img src="img/crispy.jpg" alt="Криспи чикен"><div class="t"><h3>Криспи чикен</h3><p>Сочный, хрустящий, с фри и соусами.</p></div></div>
       <div class="pr rv"><img src="img/caesar.jpg" alt="Цезарь запечённый ролл"><div class="t"><h3>Цезарь запечённый</h3><p>Курочка, кремчиз и секретная шапочка. 2 190 ₸.</p></div></div>
     </div>
@@ -349,19 +351,18 @@ footer p{font-size:14px;line-height:1.6}
 </section>
 
 <section class="storks">
-  <img class="big-stork" src="img/stork.png" alt="">
+  <img class="big-stork" src="img/stork3d-bag.png" alt="">
   <div class="wrap">
     <div class="sh rv">
       <div><div class="eyebrow" style="color:#fff">@ryadom_sushi</div><h2 class="disp">Наш аист</h2></div>
       <p>Он развозит заказы, поздравляет с днём рождения и придумывает розыгрыши. Знакомьтесь — лицо Ryadom Sushi.</p>
     </div>
     <div class="sg">
-      <figure><img src="img/stork-shugyla.jpg" alt=""><figcaption>Шұғыла ауданы бойынша жеткізу</figcaption></figure>
-      <figure><img src="img/stork-scooter.jpg" alt=""><figcaption>Горячее, свежее, рядом с тобой</figcaption></figure>
-      <figure><img src="img/stork-gift.jpg" alt=""><figcaption>Розыгрыши роллов каждый месяц</figcaption></figure>
-      <figure class="tall"><img src="img/stork-cloud.jpg" alt=""><figcaption>Дождь из роллов над городом</figcaption></figure>
-      <figure><img src="img/stork-bday.jpg" alt="" style="aspect-ratio:1;object-position:center 20%"><figcaption>Туған күніңізбен!</figcaption></figure>
-      <figure><img src="img/g2-3.jpg" alt=""><figcaption>В Алматы пробки? Закажи заранее</figcaption></figure>
+      <figure><img src="img/stork3d-hero.jpg" alt="" style="object-position:30% center"><figcaption>Дождь из роллов над городом</figcaption></figure>
+      <figure><img class="cutf" src="img/stork3d-scooter.png" alt=""><figcaption>Горячее, свежее, рядом с тобой</figcaption></figure>
+      <figure><img class="cutf" src="img/stork3d-bag.png" alt=""><figcaption>Сәлем! Заказ уже в пакете</figcaption></figure>
+      <figure><img src="img/stork3d-portrait.jpg" alt="" style="object-position:center 25%"><figcaption>Туған күніңізбен!</figcaption></figure>
+      <figure><img src="img/stork3d-front.jpg" alt="" style="object-position:center 30%"><figcaption>Всегда в фирменной кепке</figcaption></figure>
     </div>
   </div>
 </section>
@@ -400,18 +401,18 @@ footer p{font-size:14px;line-height:1.6}
 
 <footer>
   <div class="wrap">
-    <a href="#top" class="logo"><img src="img/stork.png" alt=""><div class="wm">Ryadom<span>Sushi</span></div></a>
+    <a href="#top" class="logo"><img src="img/stork3d-head.png" alt=""><div class="wm">Ryadom<span>Sushi</span></div></a>
     <p>Ryadom Sushi · Шугыла, Алматы<br>Тез · Дәмді · Сенімді. Вкус всегда рядом.</p>
     <p>Демо-версия сайта. Фото и цены из Instagram @ryadom_sushi.</p>
   </div>
 </footer>
 
-<button class="fab" id="fab" aria-label="Открыть корзину"><img src="img/stork.png" alt=""><span class="n" id="cartN"></span></button>
+<button class="fab" id="fab" aria-label="Открыть корзину"><img src="img/stork3d-bag.png" alt=""><span class="n" id="cartN"></span></button>
 <div class="bubble fab-bubble" id="fabB"></div>
 
 <div class="ov" id="ov"></div>
 <aside class="drawer" id="drawer" aria-label="Корзина">
-  <div class="dh"><img src="img/stork.png" alt=""><h3>Ваш заказ</h3><button class="x" id="close" aria-label="Закрыть">×</button></div>
+  <div class="dh"><img src="img/stork3d-head.png" alt=""><h3>Ваш заказ</h3><button class="x" id="close" aria-label="Закрыть">×</button></div>
   <div class="db">
     <div id="lines"></div>
     <div class="seg" id="mode"><button aria-pressed="true" data-v="d">Доставка</button><button aria-pressed="false" data-v="p">Самовывоз −10%</button></div>
@@ -477,7 +478,7 @@ let bt;function say(t){const b=$('#fabB');b.textContent=t;b.classList.add('show'
 function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];localStorage.setItem('rs-cart',JSON.stringify(cart));sync();if(d>0){const f=$('#fab');f.classList.remove('hop');void f.offsetWidth;f.classList.add('hop');say((cart[id]==1?`+ ${ALL[id].n}. `:'')+LINES[Math.floor(Math.random()*LINES.length)])}}
 function sync(){document.querySelectorAll('.add').forEach(a=>{const q=cart[a.dataset.id]||0;a.classList.toggle('on',q>0);a.querySelector('.q span').textContent=q});const n=Object.values(cart).reduce((a,b)=>a+b,0);$('#cartN').textContent=n||'';draw()}
 const mode=()=>$('#mode [aria-pressed=true]').dataset.v;
-function draw(){const ids=Object.keys(cart);$('#lines').innerHTML=ids.length?ids.map(id=>`<div class="line"><b>${ALL[id].n}</b><div class="st2"><button data-id="${id}" data-d="-1" aria-label="Меньше">−</button><span>${cart[id]}</span><button data-id="${id}" data-d="1" aria-label="Больше">+</button></div><div class="sum">${fmt(ALL[id].p*cart[id])}</div></div>`).join(''):`<div class="empty"><img src="img/stork.png" alt="">Сумка аиста пока пустая.<br>Добавьте роллы, пиццу или сет из меню.</div>`;
+function draw(){const ids=Object.keys(cart);$('#lines').innerHTML=ids.length?ids.map(id=>`<div class="line"><b>${ALL[id].n}</b><div class="st2"><button data-id="${id}" data-d="-1" aria-label="Меньше">−</button><span>${cart[id]}</span><button data-id="${id}" data-d="1" aria-label="Больше">+</button></div><div class="sum">${fmt(ALL[id].p*cart[id])}</div></div>`).join(''):`<div class="empty"><img src="img/stork3d-bag.png" alt="">Сумка аиста пока пустая.<br>Добавьте роллы, пиццу или сет из меню.</div>`;
  const sub=ids.reduce((s,id)=>s+ALL[id].p*cart[id],0),pk=mode()=='p',disc=pk?Math.round(sub*.1):0,tot=sub-disc;
  $('#tSub').textContent=fmt(sub);$('#discRow').style.display=pk&&sub?'flex':'none';$('#tDisc').textContent='−'+fmt(disc);$('#tTot').textContent=fmt(tot);$('#addrF').style.display=pk?'none':'block';
  const w=$('#warn');if(!pk&&sub>0&&sub<4000){w.style.display='block';w.textContent=`Доставка от 4 000 ₸: добавьте ещё ${fmt(4000-sub)} или заберите сами со скидкой 10%.`}else w.style.display='none';
