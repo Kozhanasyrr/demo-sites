@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ryadom Sushi — суши, пицца и крылышки с доставкой по Алматы</title>
 <meta name="description" content="Ryadom Sushi, Шугыла, Алматы. Роллы, пицца, сеты и крылышки. Готовим за 11 минут, доставка по Алматы, −10% на самовывоз, Kaspi Red.">
-<link rel="icon" href="img/stork3d-head.png">
+<link rel="icon" href="brandbook/logo/logo-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -32,6 +32,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 .hd{display:flex;align-items:center;gap:28px;height:70px}
 .logo{display:flex;align-items:center;gap:10px}
 .logo img{width:44px;height:44px;object-fit:cover;object-position:left top;border-radius:50%;background:var(--cream)}
+.logo img.lg{width:auto;height:50px;border-radius:0;background:none;object-fit:contain}
+footer .logo img.lg{height:60px}
+.logo img.am{width:58px;height:58px;border-radius:0;background:none;object-fit:contain;margin:-6px -6px -6px -4px}
+.logo .wm{font-size:26px;line-height:.92}.logo .wm span{font-size:17px;letter-spacing:.31em;margin-top:3px}
 .logo .wm{font-family:Oswald;font-weight:700;line-height:.85;font-size:22px;text-transform:uppercase}
 .logo .wm span{display:block;color:var(--or);font-size:15px;letter-spacing:.12em}
 nav{display:flex;gap:24px;font-weight:700;font-size:15px;margin-left:auto}
@@ -215,7 +219,7 @@ footer p{font-size:14px;line-height:1.6}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:#fff;z-index:90;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
 .drawer.open{transform:none}
 .dh{display:flex;align-items:center;gap:12px;padding:20px 22px;border-bottom:1px solid var(--line)}
-.dh img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:left top;background:var(--cream)}
+.dh img{width:52px;height:52px;object-fit:contain}
 .dh h3{font-family:Oswald;font-size:30px;text-transform:uppercase;flex:1}
 .dh .x{width:44px;height:44px;border-radius:50%;background:var(--cream);font-size:22px}
 .db{flex:1;overflow:auto;padding:18px 22px;display:flex;flex-direction:column;gap:18px}
@@ -251,7 +255,7 @@ footer p{font-size:14px;line-height:1.6}
 
 <header>
   <div class="wrap hd">
-    <a href="#top" class="logo" aria-label="Ryadom Sushi"><img src="img/stork3d-head.png" alt=""><div class="wm">Ryadom<span>Sushi</span></div></a>
+    <a href="#top" class="logo" aria-label="Ryadom Sushi"><img class="am" src="brandbook/logo/logo-anim-160.webp" alt=""><div class="wm">Ryadom<span>Sushi</span></div></a>
     <nav><a href="#menu">Меню</a><a href="#sets">Сеты</a><a href="#delivery">Доставка</a><a href="#promo">Акции</a><a href="#contacts">Контакты</a></nav>
     <a class="call" href="tel:+77003180302">8 700 318 03 02</a>
     <a class="btn btn-or" href="#menu">Заказать</a>
@@ -401,7 +405,7 @@ footer p{font-size:14px;line-height:1.6}
 
 <footer>
   <div class="wrap">
-    <a href="#top" class="logo"><img src="img/stork3d-head.png" alt=""><div class="wm">Ryadom<span>Sushi</span></div></a>
+    <a href="#top" class="logo"><img class="lg" src="brandbook/logo/logo-horizontal-white.svg" alt="Ryadom Sushi"></a>
     <p>Ryadom Sushi · Шугыла, Алматы<br>Тез · Дәмді · Сенімді. Вкус всегда рядом.</p>
     <p>Демо-версия сайта. Фото и цены из Instagram @ryadom_sushi.</p>
   </div>
@@ -412,7 +416,7 @@ footer p{font-size:14px;line-height:1.6}
 
 <div class="ov" id="ov"></div>
 <aside class="drawer" id="drawer" aria-label="Корзина">
-  <div class="dh"><img src="img/stork3d-head.png" alt=""><h3>Ваш заказ</h3><button class="x" id="close" aria-label="Закрыть">×</button></div>
+  <div class="dh"><img src="brandbook/logo/logo-mark.svg" alt=""><h3>Ваш заказ</h3><button class="x" id="close" aria-label="Закрыть">×</button></div>
   <div class="db">
     <div id="lines"></div>
     <div class="seg" id="mode"><button aria-pressed="true" data-v="d">Доставка</button><button aria-pressed="false" data-v="p">Самовывоз −10%</button></div>
