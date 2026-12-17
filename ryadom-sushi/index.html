@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Рядом Sushi — суши, пицца и крылышки с доставкой по Шугыле</title>
-<meta name="description" content="Ryadom Sushi, Шугыла, Алматы. Роллы, пицца, сеты и крылышки. Готовим за 11 минут, доставка по Шугыле, −10% на самовывоз, Kaspi Red.">
+<title>Рядом Sushi — суши, пицца и крылышки с доставкой по Алматы</title>
+<meta name="description" content="Ryadom Sushi, Шугыла, Алматы. Роллы, пицца, сеты и крылышки. Готовим за 11 минут, доставка по Алматы, −10% на самовывоз, Kaspi Red.">
 <link rel="icon" href="img/stork.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -263,7 +263,7 @@ footer p{font-size:14px;line-height:1.6}
     <div>
       <div class="kz"><i></i>Тез · Дәмді · Сенімді</div>
       <h1 class="disp">Рядом<span class="sub">Sushi</span></h1>
-      <p class="lead">Роллы, пицца, сеты и хрустящие крылышки. Готовим за 11 минут и привозим горячим по всей Шугыле. Әрдайым жаныңда — всегда рядом.</p>
+      <p class="lead">Роллы, пицца, сеты и хрустящие крылышки. Готовим за 11 минут и привозим горячим к вашей двери. Әрдайым жаныңда — всегда рядом.</p>
       <div class="cta">
         <a class="btn btn-or" href="#menu">Собрать заказ →</a>
         <a class="btn btn-line" href="#sets">Сеты от 4 990 ₸</a>
@@ -271,7 +271,7 @@ footer p{font-size:14px;line-height:1.6}
       <div class="perks">
         <span class="chip">🏃 −10% на самовывоз</span>
         <span class="chip">♦️ Kaspi Red</span>
-        <span class="chip">🛵 Доставка по Шугыле</span>
+        <span class="chip">🛵 Доставка по городу</span>
       </div>
     </div>
     <div class="art">
@@ -316,7 +316,7 @@ footer p{font-size:14px;line-height:1.6}
   <div class="wrap">
     <div class="sh rv">
       <div><div class="eyebrow">Доставка</div><h2 class="disp">Аист уже <span class="or">в пути</span></h2></div>
-      <p>Доставляем по микрорайону Шугыла от 4 000 ₸. Вот как выглядит обычный заказ у нас.</p>
+      <p>Доставляем от 4 000 ₸ по Шугыле и в другие районы Алматы. Вот как выглядит обычный заказ у нас.</p>
     </div>
     <div class="road" id="road">
       <div class="ln"></div>
@@ -359,7 +359,7 @@ footer p{font-size:14px;line-height:1.6}
       <figure><img src="img/stork-shugyla.jpg" alt=""><figcaption>Шұғыла ауданы бойынша жеткізу</figcaption></figure>
       <figure><img src="img/stork-scooter.jpg" alt=""><figcaption>Горячее, свежее, рядом с тобой</figcaption></figure>
       <figure><img src="img/stork-gift.jpg" alt=""><figcaption>Розыгрыши роллов каждый месяц</figcaption></figure>
-      <figure class="tall"><img src="img/stork-cloud.jpg" alt=""><figcaption>Дождь из роллов над Шугылой</figcaption></figure>
+      <figure class="tall"><img src="img/stork-cloud.jpg" alt=""><figcaption>Дождь из роллов над городом</figcaption></figure>
       <figure><img src="img/stork-bday.jpg" alt="" style="aspect-ratio:1;object-position:center 20%"><figcaption>Туған күніңізбен!</figcaption></figure>
       <figure><img src="img/g2-3.jpg" alt=""><figcaption>В Алматы пробки? Закажи заранее</figcaption></figure>
     </div>
@@ -415,7 +415,7 @@ footer p{font-size:14px;line-height:1.6}
   <div class="db">
     <div id="lines"></div>
     <div class="seg" id="mode"><button aria-pressed="true" data-v="d">Доставка</button><button aria-pressed="false" data-v="p">Самовывоз −10%</button></div>
-    <div class="fld" id="addrF"><label for="addr">Адрес в Шугыле</label><input id="addr" placeholder="Дом, подъезд, квартира"></div>
+    <div class="fld" id="addrF"><label for="addr">Адрес доставки</label><input id="addr" placeholder="Улица, дом, подъезд, квартира"></div>
     <div class="fld"><label for="nm">Имя</label><input id="nm" placeholder="Как к вам обращаться"></div>
     <div class="fld"><label for="cm">Комментарий</label><textarea id="cm" rows="2" placeholder="Без лука, больше соевого соуса…"></textarea></div>
     <div class="seg" id="pay"><button aria-pressed="true" data-v="Kaspi">Kaspi / Kaspi Red</button><button aria-pressed="false" data-v="Наличные">Наличные</button></div>
@@ -485,7 +485,7 @@ function draw(){const ids=Object.keys(cart);$('#lines').innerHTML=ids.length?ids
  let m='Сәлеметсіз бе! Заказ с сайта Рядом Sushi:\n'+ids.map(id=>`• ${ALL[id].n} × ${cart[id]} = ${fmt(ALL[id].p*cart[id])}`).join('\n')+`\n\n${pk?'Самовывоз (−10%)':'Доставка'}\nИтого: ${fmt(tot)}\nОплата: ${$('#pay [aria-pressed=true]').dataset.v}`;
  const ad=$('#addr').value.trim(),nm=$('#nm').value.trim(),cm=$('#cm').value.trim();if(!pk&&ad)m+=`\nАдрес: ${ad}`;if(nm)m+=`\nИмя: ${nm}`;if(cm)m+=`\nКомментарий: ${cm}`;$('#send').href=`https://wa.me/${WA}?text=${encodeURIComponent(m)}`}
 $('#lines').addEventListener('click',e=>{const b=e.target.closest('button');if(b)change(b.dataset.id,+b.dataset.d)});
-['#mode','#pay'].forEach(s=>$(s).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));draw();if(s=='#mode'&&b.dataset.v=='p')say('Скидка 10% твоя! Жду на Шугыле 🧡')}));
+['#mode','#pay'].forEach(s=>$(s).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));draw();if(s=='#mode'&&b.dataset.v=='p')say('Скидка 10% твоя! Жду тебя 🧡')}));
 ['#addr','#nm','#cm'].forEach(s=>$(s).addEventListener('input',draw));
 const open=o=>{$('#drawer').classList.toggle('open',o);$('#ov').classList.toggle('open',o);if(o)$('#fabB').classList.remove('show')};
 $('#fab').onclick=()=>open(true);$('#close').onclick=()=>open(false);$('#ov').onclick=()=>open(false);
