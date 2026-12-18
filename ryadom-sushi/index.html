@@ -256,10 +256,20 @@ footer p{font-size:14px;line-height:1.6}
 .leaflet-div-icon{background:none;border:0}
 .pin{width:64px;height:64px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))}
 .pin img{width:100%;height:100%}
+
+#intro{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;align-items:center;justify-content:center;transition:background-color .6s ease}
+#intro.go{background:rgba(255,255,255,0)}
+#intro .ib{width:min(62vw,280px);height:min(62vw,280px);transform-origin:0 0;will-change:transform;opacity:0;transform:scale(.6);transition:opacity .35s ease,transform .5s cubic-bezier(.2,1.4,.4,1)}
+#intro .ib.in{opacity:1;transform:none}
+#intro .ib video,#intro .ib img{width:100%;height:100%;display:block}
+#intro .skip{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font:600 13px Manrope,sans-serif;color:#9a8f86;background:none;border:0;cursor:pointer}
+body.intro-on{overflow:hidden}
+body.intro-on .logo img.am{opacity:0}
 </style>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 </head>
 <body>
+<div id="intro" aria-hidden="true"><div class="ib"></div><button class="skip" type="button">Пропустить</button></div>
 
 <header>
   <div class="wrap hd">
@@ -520,6 +530,35 @@ var m=L.map('map',{scrollWheelZoom:false}).setView(P,17);
 L.tileLayer('https://tile{s}.maps.2gis.com/tiles?x={x}&y={y}&z={z}&v=1',{subdomains:'0123',attribution:'&copy; 2ГИС',maxZoom:18}).addTo(m);
 var ic=L.divIcon({className:'',html:'<div class="pin"><img src="brandbook/logo/logo-mark.svg" alt=""></div>',iconSize:[64,64],iconAnchor:[32,60]});
 L.marker(P,{icon:ic}).addTo(m).bindPopup('<b>Ryadom Sushi</b><br>ЖК Шугыла City, 340/4 к1');
+})();
+</script>
+<script>
+(function(){
+var ov=document.getElementById('intro');if(!ov)return;
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(rm){ov.remove();return}
+document.body.classList.add('intro-on');
+var box=ov.querySelector('.ib'),done=false,t1,t2;
+var v=document.createElement('video'),webm=v.canPlayType&&v.canPlayType('video/webm; codecs="vp9"')&&!/^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+var el;
+if(webm){el=v;v.muted=true;v.playsInline=true;v.autoplay=true;v.loop=true;v.setAttribute('playsinline','');v.src='brandbook/logo/logo-anim.webm';}
+else{el=new Image();el.src='brandbook/logo/logo-anim.webp?'+Date.now();el.alt='';}
+box.appendChild(el);
+function start(){requestAnimationFrame(function(){box.classList.add('in')});t1=setTimeout(fly,2600)}
+var started=false;function go(){if(started)return;started=true;start()}
+if(webm){v.addEventListener('playing',go,{once:true});v.play&&v.play().catch(go)}else{el.onload=go}
+setTimeout(go,1500);
+function finish(){if(done)return;done=true;clearTimeout(t1);clearTimeout(t2);document.body.classList.remove('intro-on');ov.remove()}
+function fly(){
+  var tg=document.querySelector('.logo img.am');if(!tg){ov.style.opacity=0;return setTimeout(finish,400)}
+  var a=box.getBoundingClientRect(),b=tg.getBoundingClientRect();
+  box.style.transition='transform .8s cubic-bezier(.65,0,.25,1)';
+  box.style.transform='translate('+(b.left-a.left)+'px,'+(b.top-a.top)+'px) scale('+(b.width/a.width)+')';
+  ov.classList.add('go');ov.querySelector('.skip').style.opacity=0;
+  t2=setTimeout(finish,850);
+}
+ov.querySelector('.skip').onclick=finish;
+ov.addEventListener('click',function(e){if(e.target===ov)fly()});
 })();
 </script>
 </body>
