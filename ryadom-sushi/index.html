@@ -250,7 +250,13 @@ footer p{font-size:14px;line-height:1.6}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.ct .map{position:relative}.ct .map #map{width:100%;height:100%;min-height:420px;border-radius:inherit;z-index:0}
+.mapbtn{position:absolute;left:16px;bottom:16px;z-index:500;background:#151312;color:#fff;font-weight:700;padding:12px 18px;border-radius:999px;text-decoration:none;font-size:14px}
+.leaflet-div-icon{background:none;border:0}
+.pin{width:64px;height:64px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))}
+.pin img{width:100%;height:100%}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
 
@@ -393,13 +399,13 @@ footer p{font-size:14px;line-height:1.6}
   <div class="wrap ct">
     <div class="card rv">
       <h3>Мы рядом</h3>
-      <div class="row2"><small>Где</small><b>мкр. Шугыла, 340/4 (Шугыла City), Алматы</b></div>
+      <div class="row2"><small>Где</small><b>ЖК Шугыла City, мкр. Шугыла, 340/4 к1, Алматы</b></div>
       <div class="row2"><small>Колл-центр</small><a href="tel:+77003180302">8 700 318 03 02</a><br><a href="tel:+77071180302">8 707 118 03 02</a></div>
       <div class="row2"><small>WhatsApp</small><a href="https://wa.me/77071180302" target="_blank" rel="noopener">+7 707 118 03 02</a></div>
       <div class="row2"><small>Instagram</small><a href="https://www.instagram.com/ryadom_sushi/" target="_blank" rel="noopener">@ryadom_sushi</a></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-or" href="#menu">Заказать онлайн</a><a class="btn btn-line" href="tel:+77003180302">Позвонить</a></div>
     </div>
-    <div class="map rv"><iframe loading="lazy" title="Ryadom Sushi на карте" src="https://maps.google.com/maps?q=%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%2C%20%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%20%D0%A8%D1%83%D0%B3%D1%8B%D0%BB%D0%B0%2C%20340/4&z=14&output=embed"></iframe></div>
+    <div class="map rv"><div id="map"></div><a class="mapbtn" href="https://2gis.kz/almaty/firm/70000001095150184" target="_blank" rel="noopener">Маршрут в 2ГИС →</a></div>
   </div>
 </section>
 </main>
@@ -505,6 +511,15 @@ function ride(){const r=road.getBoundingClientRect(),vh=innerHeight;let p=(vh-r.
 addEventListener('scroll',ride,{passive:true});addEventListener('resize',ride);ride();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){var P=[43.208081,76.790875];
+var m=L.map('map',{scrollWheelZoom:false}).setView(P,17);
+L.tileLayer('https://tile{s}.maps.2gis.com/tiles?x={x}&y={y}&z={z}&v=1',{subdomains:'0123',attribution:'&copy; 2ГИС',maxZoom:18}).addTo(m);
+var ic=L.divIcon({className:'',html:'<div class="pin"><img src="brandbook/logo/logo-mark.svg" alt=""></div>',iconSize:[64,64],iconAnchor:[32,60]});
+L.marker(P,{icon:ic}).addTo(m).bindPopup('<b>Ryadom Sushi</b><br>ЖК Шугыла City, 340/4 к1');
+})();
 </script>
 </body>
 </html>
